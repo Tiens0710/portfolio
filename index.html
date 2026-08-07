@@ -43,6 +43,7 @@
         html {
             color-scheme: dark;
             scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 76px);
         }
 
         body {
@@ -91,16 +92,16 @@
             z-index: 9;
             background:
                 radial-gradient(
-                    circle 320px at var(--cursor-x, 50vw) var(--cursor-y, 30vh),
-                    rgba(30, 143, 255, 0.24),
-                    rgba(30, 143, 255, 0.12) 34%,
-                    transparent 78%
+                    circle 270px at var(--cursor-x, 50vw) var(--cursor-y, 30vh),
+                    rgba(30, 143, 255, 0.2),
+                    rgba(30, 143, 255, 0.08) 38%,
+                    transparent 76%
                 ),
                 radial-gradient(
-                    circle 150px at var(--cursor-x, 50vw) var(--cursor-y, 30vh),
-                    rgba(0, 229, 255, 0.16),
-                    rgba(0, 180, 255, 0.05) 46%,
-                    transparent 82%
+                    circle 115px at var(--cursor-x, 50vw) var(--cursor-y, 30vh),
+                    rgba(0, 229, 255, 0.14),
+                    rgba(0, 180, 255, 0.04) 48%,
+                    transparent 78%
                 );
             mix-blend-mode: screen;
             opacity: 0;
@@ -109,6 +110,41 @@
 
         .cursor-glow.is-active {
             opacity: 1;
+            animation: cursorNeonFlicker 2.6s steps(1, end) infinite;
+            will-change: filter, opacity;
+        }
+
+        .cursor-trail-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 8;
+            width: 90%;
+            height: 100%;
+            opacity: 0;
+            mix-blend-mode: screen;
+            pointer-events: none;
+            transition: opacity 120ms ease;
+        }
+
+        .cursor-trail-canvas.is-active {
+            opacity: 0.94;
+        }
+
+        @keyframes cursorNeonFlicker {
+            0%, 7%, 10%, 22%, 57%, 61%, 100% {
+                filter: brightness(1);
+                opacity: 1;
+            }
+
+            8%, 9%, 58%, 59% {
+                filter: brightness(0.55);
+                opacity: 0.48;
+            }
+
+            11%, 60% {
+                filter: brightness(1.7);
+                opacity: 0.92;
+            }
         }
 
         ::selection {
@@ -208,24 +244,84 @@
             top: 0;
             z-index: 1000;
             height: var(--nav-height);
-            border-bottom: 1px solid var(--line-soft);
-            background: rgba(6, 7, 13, 0.84);
-            backdrop-filter: blur(18px) saturate(140%);
+            border-bottom: 0;
+            background: transparent;
+            backdrop-filter: none;
+            isolation: isolate;
             transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
         }
 
+        .navbar::before {
+            position: absolute;
+            inset: 0 5%;
+            z-index: -1;
+            background:
+                linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.52) 32%, rgba(30, 143, 255, 0.78) 62%, transparent 100%) top / 100% 1px no-repeat,
+                repeating-linear-gradient(to bottom, transparent 0 7px, rgba(166, 222, 255, 0.025) 8px 9px);
+            content: "";
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
         .navbar.scrolled {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .navbar.scrolled .nav-inner {
             border-color: var(--line);
-            background: rgba(6, 7, 13, 0.96);
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
         }
 
         .nav-inner {
             display: flex;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: none;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
             height: 100%;
+            margin-top: 0;
+            padding-inline: 14px;
+            border: 1px solid rgba(30, 143, 255, 0.3);
+            border-top-color: rgba(0, 229, 255, 0.38);
+            border-bottom-color: rgba(30, 143, 255, 0.28);
+            background: linear-gradient(180deg, rgba(10, 19, 32, 0.82), rgba(6, 10, 18, 0.74));
+            box-shadow: inset 0 0 22px rgba(30, 143, 255, 0.035), 0 0 20px rgba(30, 143, 255, 0.06);
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+            mask-image: none;
+            -webkit-mask-image: none;
+        }
+
+        .navbar .nav-inner {
+            width: 90%;
+            max-width: none;
+        }
+
+        .nav-inner::before,
+        .nav-inner::after {
+            position: absolute;
+            content: "";
+            pointer-events: none;
+        }
+
+        .nav-inner::before {
+            top: -1px;
+            left: 22px;
+            width: 82px;
+            height: 2px;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .nav-inner::after {
+            right: 22px;
+            bottom: -1px;
+            width: 48px;
+            height: 2px;
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
         }
 
         .brand {
@@ -239,25 +335,80 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-decoration: none;
+            text-shadow: 0 0 16px rgba(30, 143, 255, 0.28);
             white-space: nowrap;
         }
 
         .brand-mark {
             display: grid;
-            width: 32px;
-            height: 32px;
+            position: relative;
+            width: 38px;
+            height: 34px;
             place-items: center;
-            border: 1px solid var(--blue);
-            background: rgba(30, 143, 255, 0.08);
-            box-shadow: var(--blue-glow);
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(30, 143, 255, 0.2), rgba(0, 229, 255, 0.04));
+            filter: drop-shadow(0 0 9px rgba(30, 143, 255, 0.48));
             color: var(--blue);
             font-size: 0.9rem;
             transform: skew(-10deg);
         }
 
+        .brand-mark::before {
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--blue);
+            content: "";
+            opacity: 0.9;
+        }
+
+        .brand-mark::after {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            width: 8px;
+            height: 2px;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+            content: "";
+        }
+
         .brand-caret {
             color: var(--blue);
             text-shadow: var(--blue-glow);
+            animation: brandCaretFlicker 1.2s steps(1, end) infinite;
+        }
+
+        @keyframes brandCaretFlicker {
+            0%, 64%, 100% { opacity: 1; }
+            65%, 72% { opacity: 0.22; }
+        }
+
+        .nav-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-status-dot {
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--cyan);
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+            transform: rotate(45deg);
+            animation: statusPulse 1.8s steps(1, end) infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 70%, 100% { opacity: 1; }
+            71%, 78% { opacity: 0.3; }
         }
 
         .nav-links {
@@ -277,8 +428,10 @@
             color: var(--muted);
             font-family: "JetBrains Mono", monospace;
             font-size: 0.76rem;
+            letter-spacing: 0.08em;
             text-decoration: none;
-            transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, text-shadow 180ms ease;
+            text-transform: uppercase;
+            transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, text-shadow 180ms ease, transform 180ms ease;
         }
 
         .nav-links a::before {
@@ -288,17 +441,39 @@
             transition: opacity 180ms ease;
         }
 
+        .nav-links a::after {
+            position: absolute;
+            right: 10px;
+            bottom: 4px;
+            left: 10px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+            content: "";
+            opacity: 0;
+            transform: scaleX(0.35);
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
         .nav-links a:hover,
         .nav-links a.active {
             border-color: var(--line);
             background: rgba(30, 143, 255, 0.07);
             color: var(--blue-soft);
             text-shadow: 0 0 12px rgba(30, 143, 255, 0.56);
+            transform: translateY(-1px);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
         }
 
         .nav-links a:hover::before,
         .nav-links a.active::before {
             opacity: 1;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            opacity: 1;
+            transform: scaleX(1);
         }
 
         .menu-toggle {
@@ -312,6 +487,8 @@
             border: 1px solid var(--line);
             background: rgba(30, 143, 255, 0.05);
             color: var(--blue);
+            box-shadow: var(--blue-glow);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
         }
 
         .menu-toggle span {
@@ -700,7 +877,7 @@
         }
 
         .section {
-            scroll-margin-top: calc(var(--nav-height) + 24px);
+            scroll-margin-top: calc(var(--nav-height) + 76px);
             padding-block: clamp(80px, 10vw, 132px);
         }
 
@@ -784,6 +961,285 @@
             color: var(--blue);
             font-family: "JetBrains Mono", monospace;
             font-size: 0.74rem;
+        }
+
+        .identity-panel {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            overflow: hidden;
+            background:
+                linear-gradient(110deg, rgba(30, 143, 255, 0.1), transparent 46%),
+                repeating-linear-gradient(to bottom, transparent 0 5px, rgba(166, 222, 255, 0.025) 6px 7px),
+                linear-gradient(145deg, rgba(16, 23, 32, 0.96), rgba(8, 10, 16, 0.96));
+        }
+
+        .identity-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: -8px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(0, 229, 255, 0.24);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.63rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .identity-code {
+            color: var(--cyan);
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+        }
+
+        .identity-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .identity-status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
+            transform: rotate(45deg);
+        }
+
+        .identity-panel .profile-top {
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .identity-panel .avatar {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            overflow: hidden;
+            border-color: var(--cyan);
+            background:
+                linear-gradient(135deg, rgba(0, 229, 255, 0.18), transparent 58%),
+                repeating-linear-gradient(to bottom, transparent 0 5px, rgba(0, 229, 255, 0.07) 6px 7px),
+                var(--panel-solid);
+            box-shadow: var(--cyan-glow);
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+        }
+
+        .identity-panel .avatar::before {
+            position: absolute;
+            right: -8px;
+            bottom: 12px;
+            left: -8px;
+            height: 1px;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+            content: "";
+            opacity: 0.8;
+            animation: identityScan 2.8s linear infinite;
+        }
+
+        .identity-panel .avatar::after {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            width: 15px;
+            height: 2px;
+            background: var(--blue);
+            box-shadow: 0 0 9px var(--blue);
+            content: "";
+        }
+
+        @keyframes identityScan {
+            0%, 100% { transform: translateY(-28px); opacity: 0.25; }
+            50% { transform: translateY(28px); opacity: 1; }
+        }
+
+        .profile-meta {
+            min-width: 0;
+        }
+
+        .profile-kicker {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .identity-panel .profile-name {
+            white-space: nowrap;
+        }
+
+        .profile-data {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .profile-data-item {
+            min-width: 0;
+            padding: 10px 11px;
+            border: 1px solid rgba(30, 143, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-data-label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.1em;
+        }
+
+        .profile-data-item strong {
+            display: block;
+            overflow: hidden;
+            color: var(--blue-soft);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .identity-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 18px;
+            border-top: 1px dashed rgba(0, 229, 255, 0.24);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.66rem;
+        }
+
+        .identity-command {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .identity-command .terminal-prompt {
+            margin-right: 5px;
+        }
+
+        .identity-signal {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .signal-meter {
+            display: inline-flex;
+            align-items: end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .signal-meter i {
+            display: block;
+            width: 3px;
+            height: 5px;
+            background: var(--cyan);
+            box-shadow: 0 0 6px rgba(0, 229, 255, 0.72);
+        }
+
+        .signal-meter i:nth-child(2) { height: 8px; }
+        .signal-meter i:nth-child(3) { height: 11px; }
+        .signal-meter i:nth-child(4) { height: 8px; }
+        .signal-meter i:nth-child(5) { height: 12px; }
+
+        .objective-panel {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .objective-terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--line-soft);
+            background: rgba(0, 0, 0, 0.24);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.62rem;
+        }
+
+        .objective-terminal-header .terminal-lights {
+            flex: 0 0 auto;
+        }
+
+        .objective-terminal-header .terminal-title {
+            flex: 1;
+        }
+
+        .objective-state {
+            color: var(--cyan);
+            letter-spacing: 0.1em;
+        }
+
+        .objective-body {
+            padding: clamp(22px, 3vw, 32px);
+        }
+
+        .objective-command {
+            margin-bottom: 20px;
+            color: var(--muted-bright);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+        }
+
+        .objective-command .terminal-prompt {
+            margin-right: 7px;
+        }
+
+        .objective-panel .panel-title {
+            margin-bottom: 22px;
+        }
+
+        .objective-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line-soft);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .objective-footer-status {
+            color: var(--blue);
+        }
+
+        .objective-footer-cursor {
+            width: 7px;
+            height: 13px;
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
+            animation: objectiveCursor 1s steps(1, end) infinite;
+        }
+
+        @keyframes objectiveCursor {
+            0%, 48% { opacity: 1; }
+            49%, 100% { opacity: 0.18; }
         }
 
         .profile-copy {
@@ -1354,6 +1810,19 @@
                 height: var(--nav-height);
             }
 
+            .navbar .nav-inner {
+                width: 90%;
+                max-width: none;
+                height: 100%;
+                margin-top: 0;
+                padding-inline: 10px;
+                clip-path: none;
+            }
+
+            .nav-status {
+                display: none;
+            }
+
             .menu-toggle {
                 display: flex;
                 position: relative;
@@ -1428,6 +1897,31 @@
                 grid-template-columns: minmax(0, 1fr);
             }
 
+            .identity-bar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .profile-data {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .identity-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .objective-terminal-header {
+                flex-wrap: wrap;
+                min-height: 58px;
+                padding-block: 10px;
+            }
+
+            .objective-terminal-header .terminal-title {
+                min-width: 0;
+            }
+
             .field.full {
                 grid-column: auto;
             }
@@ -1445,6 +1939,10 @@
 
             .brand {
                 font-size: 0.78rem;
+            }
+
+            .identity-panel .profile-name {
+                white-space: normal;
             }
 
             .brand-mark {
@@ -1559,19 +2057,507 @@
                 transform: none;
             }
 
-            .cursor-glow {
+            .cursor-glow,
+            .cursor-trail-canvas {
                 display: none;
             }
         }
 
         @media (pointer: coarse) {
-            .cursor-glow {
+            .cursor-glow,
+            .cursor-trail-canvas {
                 display: none;
             }
         }
 
         [hidden] {
             display: none !important;
+        }
+
+        .ai-companion {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1400;
+            width: min(390px, calc(100vw - 32px));
+            pointer-events: none;
+        }
+
+        .ai-orb-dock {
+            display: flex;
+            position: relative;
+            z-index: 2;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: -14px;
+        }
+
+        .ai-orb-label {
+            padding: 7px 10px;
+            border: 1px solid rgba(0, 229, 255, 0.24);
+            background: rgba(5, 12, 22, 0.88);
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.1);
+        }
+
+        .ai-orb-button {
+            display: grid;
+            position: relative;
+            width: 78px;
+            height: 78px;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.72);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.9), transparent 8%),
+                radial-gradient(circle at 45% 44%, rgba(0, 229, 255, 0.96), rgba(30, 143, 255, 0.72) 42%, rgba(20, 34, 72, 0.96) 74%);
+            box-shadow:
+                0 0 0 5px rgba(0, 229, 255, 0.07),
+                0 0 24px rgba(0, 229, 255, 0.62),
+                0 0 64px rgba(30, 143, 255, 0.32),
+                inset 9px -9px 22px rgba(3, 11, 27, 0.72),
+                inset -7px 7px 18px rgba(255, 255, 255, 0.18);
+            color: var(--text);
+            cursor: pointer;
+            isolation: isolate;
+            pointer-events: auto;
+            transition: transform 180ms ease, filter 180ms ease;
+        }
+
+        .ai-orb-button::before,
+        .ai-orb-button::after {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .ai-orb-button::before {
+            border-color: rgba(0, 229, 255, 0.72) transparent rgba(30, 143, 255, 0.4) transparent;
+            animation: aiOrbSpin 3.8s linear infinite;
+        }
+
+        .ai-orb-button::after {
+            inset: 0;
+            border: 0;
+            border-radius: 0;
+            background: repeating-linear-gradient(to bottom, transparent 0 5px, rgba(255, 255, 255, 0.09) 6px 7px);
+            mix-blend-mode: screen;
+            opacity: 0.45;
+        }
+
+        .ai-orb-button:hover,
+        .ai-orb-button:focus-visible {
+            filter: brightness(1.2) saturate(1.15);
+            transform: scale(1.06);
+        }
+
+        .ai-orb-core {
+            position: relative;
+            z-index: 1;
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 50%;
+            background: rgba(1, 10, 25, 0.36);
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.8), inset 0 0 12px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes aiOrbSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-assistant-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.42);
+            border-radius: 18px 4px 18px 18px;
+            background:
+                repeating-linear-gradient(to bottom, transparent 0 5px, rgba(166, 222, 255, 0.025) 6px 7px),
+                linear-gradient(145deg, rgba(10, 24, 42, 0.97), rgba(5, 9, 18, 0.98));
+            box-shadow:
+                0 0 0 1px rgba(30, 143, 255, 0.1),
+                0 0 28px rgba(0, 229, 255, 0.18),
+                0 22px 65px rgba(0, 0, 0, 0.48),
+                inset 0 0 30px rgba(30, 143, 255, 0.05);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px) scale(0.97);
+            transform-origin: bottom right;
+            transition: opacity 220ms ease, transform 220ms ease;
+        }
+
+        .ai-assistant-card::before {
+            position: absolute;
+            top: 0;
+            right: 18px;
+            left: 18px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            box-shadow: 0 0 12px var(--cyan);
+            content: "";
+        }
+
+        .ai-companion.is-open .ai-assistant-card {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .ai-assistant-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 16px 12px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+        }
+
+        .ai-assistant-heading {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .ai-assistant-heading i {
+            color: var(--cyan);
+            text-shadow: var(--cyan-glow);
+        }
+
+        .ai-assistant-title {
+            overflow: hidden;
+            color: var(--text);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .ai-assistant-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 3px;
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.56rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .ai-assistant-status::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+            content: "";
+        }
+
+        .ai-close {
+            display: grid;
+            width: 28px;
+            height: 28px;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid rgba(0, 229, 255, 0.24);
+            background: rgba(0, 229, 255, 0.04);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .ai-close:hover,
+        .ai-close:focus-visible {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+        }
+
+        .ai-messages {
+            display: grid;
+            max-height: 250px;
+            gap: 11px;
+            overflow-y: auto;
+            padding: 16px;
+            scrollbar-color: rgba(0, 229, 255, 0.42) transparent;
+            scrollbar-width: thin;
+        }
+
+        .ai-message {
+            max-width: 88%;
+            padding: 10px 12px;
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            background: rgba(0, 229, 255, 0.045);
+            color: var(--muted-bright);
+            font-size: 0.78rem;
+            line-height: 1.55;
+        }
+
+        .ai-message.user {
+            justify-self: end;
+            border-color: rgba(30, 143, 255, 0.34);
+            background: rgba(30, 143, 255, 0.1);
+            color: var(--blue-soft);
+        }
+
+        .ai-message-label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.56rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .ai-message.user .ai-message-label {
+            color: var(--blue);
+        }
+
+        .ai-message p {
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .ai-message.is-loading p {
+            color: var(--cyan);
+            animation: aiThinking 1.2s steps(1, end) infinite;
+        }
+
+        @keyframes aiThinking {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .ai-assistant-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 34px 34px;
+            gap: 7px;
+            padding: 12px;
+            border-top: 1px solid rgba(0, 229, 255, 0.18);
+        }
+
+        .ai-input {
+            width: 100%;
+            min-height: 34px;
+            max-height: 86px;
+            resize: none;
+            padding: 8px 10px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            outline: 0;
+            background: rgba(0, 0, 0, 0.24);
+            color: var(--text);
+            font-family: Inter, sans-serif;
+            font-size: 0.76rem;
+        }
+
+        .ai-input::placeholder {
+            color: rgba(147, 169, 189, 0.72);
+        }
+
+        .ai-input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.16);
+        }
+
+        .ai-tool-button {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid rgba(0, 229, 255, 0.24);
+            background: rgba(0, 229, 255, 0.05);
+            color: var(--cyan);
+        }
+
+        .ai-tool-button:hover,
+        .ai-tool-button:focus-visible,
+        .ai-tool-button.is-listening {
+            border-color: var(--cyan);
+            background: rgba(0, 229, 255, 0.14);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.28);
+        }
+
+        .ai-tool-button:disabled {
+            cursor: wait;
+            opacity: 0.45;
+        }
+
+        .ai-assistant-footer {
+            padding: 0 14px 12px;
+            color: rgba(147, 169, 189, 0.72);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.56rem;
+            letter-spacing: 0.06em;
+            text-align: right;
+        }
+
+        .ai-companion.is-listening .ai-orb-button {
+            animation: aiListening 1.1s ease-in-out infinite;
+        }
+
+        @keyframes aiListening {
+            0%, 100% { box-shadow: 0 0 0 5px rgba(0, 229, 255, 0.07), 0 0 24px rgba(0, 229, 255, 0.62), 0 0 64px rgba(30, 143, 255, 0.32); }
+            50% { box-shadow: 0 0 0 12px rgba(0, 229, 255, 0.08), 0 0 36px rgba(0, 229, 255, 0.9), 0 0 90px rgba(30, 143, 255, 0.5); }
+        }
+
+        @media (max-width: 760px) {
+            .ai-companion {
+                right: 14px;
+                bottom: 14px;
+                width: min(390px, calc(100vw - 28px));
+            }
+
+            .ai-messages {
+                max-height: 205px;
+            }
+
+            .ai-orb-button {
+                width: 68px;
+                height: 68px;
+            }
+        }
+
+        .ai-companion.is-open {
+            inset: 0;
+            width: auto;
+        }
+
+        .ai-companion.is-open .ai-assistant-card {
+            display: flex;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            border: 0;
+            border-radius: 0;
+            background:
+                radial-gradient(circle at 50% 26%, rgba(0, 229, 255, 0.12), transparent 22rem),
+                radial-gradient(circle at 50% 58%, rgba(30, 143, 255, 0.06), transparent 34rem),
+                repeating-linear-gradient(to bottom, transparent 0 5px, rgba(166, 222, 255, 0.025) 6px 7px),
+                rgba(3, 8, 16, 0.96);
+            box-shadow: none;
+            transform: none;
+        }
+
+        .ai-companion.is-open .ai-assistant-card::before {
+            right: 8%;
+            left: 8%;
+        }
+
+        .ai-companion.is-open .ai-assistant-card::after {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(90deg, transparent 0 8%, rgba(0, 229, 255, 0.08) 8.1%, transparent 8.2% 91.8%, rgba(0, 229, 255, 0.08) 91.9%, transparent 92%),
+                linear-gradient(to bottom, transparent 0 18%, rgba(30, 143, 255, 0.08) 18.1%, transparent 18.2% 81.8%, rgba(30, 143, 255, 0.08) 81.9%, transparent 82%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .ai-companion.is-open .ai-assistant-header,
+        .ai-companion.is-open .ai-messages,
+        .ai-companion.is-open .ai-assistant-form,
+        .ai-companion.is-open .ai-assistant-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-companion.is-open .ai-assistant-header {
+            width: min(920px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 28px 0 14px;
+        }
+
+        .ai-companion.is-open .ai-orb-dock {
+            display: grid;
+            position: absolute;
+            top: 112px;
+            left: 50%;
+            z-index: 3;
+            justify-items: center;
+            gap: 12px;
+            margin: 0;
+            transform: translateX(-50%);
+        }
+
+        .ai-companion.is-open .ai-orb-label {
+            order: 2;
+            border-color: rgba(0, 229, 255, 0.38);
+            background: rgba(3, 12, 25, 0.82);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+
+        .ai-companion.is-open .ai-orb-button {
+            width: 172px;
+            height: 172px;
+        }
+
+        .ai-companion.is-open .ai-orb-core {
+            width: 50px;
+            height: 50px;
+        }
+
+        .ai-companion.is-open .ai-messages {
+            width: min(760px, calc(100% - 40px));
+            flex: 1;
+            max-height: none;
+            margin: 190px auto 0;
+            padding: 22px 6px 14px;
+        }
+
+        .ai-companion.is-open .ai-assistant-form {
+            width: min(760px, calc(100% - 40px));
+            margin: 0 auto;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            background: rgba(4, 14, 28, 0.76);
+        }
+
+        .ai-companion.is-open .ai-assistant-footer {
+            width: min(760px, calc(100% - 40px));
+            padding: 10px 0 22px;
+        }
+
+        @media (max-width: 760px) {
+            .ai-companion.is-open .ai-orb-dock {
+                top: 92px;
+            }
+
+            .ai-companion.is-open .ai-orb-button {
+                width: 132px;
+                height: 132px;
+            }
+
+            .ai-companion.is-open .ai-orb-core {
+                width: 38px;
+                height: 38px;
+            }
+
+            .ai-companion.is-open .ai-messages {
+                margin-top: 154px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-orb-button::before,
+            .ai-message.is-loading p,
+            .ai-companion.is-listening .ai-orb-button {
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -1580,6 +2566,40 @@
     <div class="ambient ambient-blue" aria-hidden="true"></div>
     <div class="ambient ambient-pink" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
+    <canvas class="cursor-trail-canvas" id="cursorTrail" aria-hidden="true"></canvas>
+
+    <aside class="ai-companion" id="aiCompanion" aria-label="AI portfolio companion">
+        <div class="ai-orb-dock">
+            <span class="ai-orb-label">AI ONLINE // GEMINI</span>
+            <button class="ai-orb-button" id="aiOrbButton" type="button" aria-label="Open voice AI companion" aria-expanded="false">
+                <span class="ai-orb-core" aria-hidden="true"></span>
+            </button>
+        </div>
+        <section class="ai-assistant-card" id="aiAssistantCard" role="dialog" aria-modal="true" aria-hidden="true" aria-label="AI assistant chat">
+            <header class="ai-assistant-header">
+                <div>
+                    <div class="ai-assistant-heading">
+                        <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+                        <span class="ai-assistant-title">TIEN // AI COMPANION</span>
+                    </div>
+                    <span class="ai-assistant-status">READY TO LISTEN</span>
+                </div>
+                <button class="ai-close" id="aiClose" type="button" aria-label="Minimize AI companion"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+            </header>
+            <div class="ai-messages" id="aiMessages" aria-live="polite" aria-relevant="additions">
+                <article class="ai-message assistant">
+                    <span class="ai-message-label">TIEN // AI</span>
+                    <p>Voice channel ready. Tap the orb and speak, or type a message below.</p>
+                </article>
+            </div>
+            <form class="ai-assistant-form" id="aiForm">
+                <textarea class="ai-input" id="aiInput" rows="1" maxlength="2000" placeholder="Ask me anything…" aria-label="Ask the AI companion" required></textarea>
+                <button class="ai-tool-button" id="aiMic" type="button" aria-label="Use voice input"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+                <button class="ai-tool-button" id="aiSend" type="submit" aria-label="Send question"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+            </form>
+            <div class="ai-assistant-footer">POWERED BY GEMINI 3.1 FLASH-LITE</div>
+        </section>
+    </aside>
 
     <nav class="navbar" id="navbar" aria-label="Main navigation">
         <div class="container nav-inner">
@@ -1587,6 +2607,11 @@
                 <span class="brand-mark" aria-hidden="true">N</span>
                 <span>TIENS<span class="brand-caret" aria-hidden="true">_</span></span>
             </a>
+
+            <div class="nav-status" aria-label="System online">
+                <span class="nav-status-dot" aria-hidden="true"></span>
+                <span>SYS//ONLINE</span>
+            </div>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="active">home</a></li>
@@ -1788,52 +2813,78 @@
         <section class="section container" id="about" aria-labelledby="about-title">
             <div class="section-header reveal">
                 <div class="section-heading">
-                    <div class="section-kicker">01 / identity</div>
+                    <div class="section-kicker">NODE_01 // IDENTITY</div>
                     <h2 class="section-title" id="about-title">Meet the <span>builder.</span></h2>
                 </div>
-                <p class="section-description">A developer who enjoys turning difficult ideas into systems people can actually use.</p>
+                <p class="section-description">Profile data, operating focus, and the systems I am currently building.</p>
             </div>
 
             <div class="about-grid">
-                <article class="panel reveal">
+                <article class="panel identity-panel reveal">
+                    <div class="identity-bar">
+                        <span class="identity-code">PROFILE_ID // NT-0710</span>
+                        <span class="identity-status"><span class="identity-status-dot" aria-hidden="true"></span> ONLINE</span>
+                    </div>
                     <div class="profile-top">
                         <div class="avatar" aria-hidden="true">NT</div>
-                        <div>
+                        <div class="profile-meta">
+                            <span class="profile-kicker">Identity verified</span>
                             <h3 class="profile-name">Nguyễn Nhật Tiến</h3>
                             <p class="profile-role">AI ENGINEER / FULL-STACK DEVELOPER</p>
                         </div>
                     </div>
+                    <div class="profile-data" aria-label="Profile metadata">
+                        <div class="profile-data-item"><span class="profile-data-label">ROLE</span><strong>AI ENGINEER</strong></div>
+                        <div class="profile-data-item"><span class="profile-data-label">BASE</span><strong>CAN THO, VN</strong></div>
+                        <div class="profile-data-item"><span class="profile-data-label">MODE</span><strong>BUILD / LEARN</strong></div>
+                    </div>
                     <p class="profile-copy">Computer Science student at Can Tho University of Technology, focused on applied AI, LLMs, Agentic RAG, computer vision, text-to-3D, and user-facing software systems.</p>
                     <div class="stats" aria-label="Quick facts">
-                        <div class="stat"><span class="stat-value">2022—2027</span><span class="stat-label">Bachelor of Computer Science</span></div>
-                        <div class="stat"><span class="stat-value">2+ years</span><span class="stat-label">Odoo development</span></div>
-                        <div class="stat"><span class="stat-value">6 certs</span><span class="stat-label">Professional learning</span></div>
+                        <div class="stat"><span class="stat-value">2022—2027</span><span class="stat-label">Academic window</span></div>
+                        <div class="stat"><span class="stat-value">2+ years</span><span class="stat-label">Odoo operations</span></div>
+                        <div class="stat"><span class="stat-value">6 certs</span><span class="stat-label">Certifications</span></div>
+                    </div>
+                    <div class="identity-footer">
+                        <span class="identity-command"><span class="terminal-prompt">$</span> initialize_profile()</span>
+                        <span class="identity-signal"><span class="signal-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> SIGNAL STABLE</span>
                     </div>
                 </article>
 
-                <aside class="panel reveal">
-                    <h3 class="panel-title"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> career_objective.txt</h3>
-                    <dl class="fact-list">
-                        <div class="fact">
-                            <dt>Objective</dt>
-                            <dd>Seeking an AI Engineer or Software Engineer internship to build reliable AI products.</dd>
+                <aside class="panel objective-panel reveal">
+                    <div class="objective-terminal-header">
+                        <div class="terminal-lights" aria-hidden="true"><span class="terminal-light"></span><span class="terminal-light"></span><span class="terminal-light"></span></div>
+                        <span class="terminal-title">tien@portfolio: ~/identity</span>
+                        <span class="objective-state">NODE_01</span>
+                    </div>
+                    <div class="objective-body">
+                        <div class="objective-command"><span class="terminal-prompt">$</span> cat career_objective.txt</div>
+                        <h3 class="panel-title"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> career_objective.txt</h3>
+                        <dl class="fact-list">
+                            <div class="fact">
+                                <dt>Objective</dt>
+                                <dd>Seeking an AI Engineer or Software Engineer internship to build reliable AI products.</dd>
+                            </div>
+                            <div class="fact">
+                                <dt>Experience</dt>
+                                <dd>Developed Odoo and smart farm management systems, integrating Google Maps for operational monitoring.</dd>
+                            </div>
+                            <div class="fact">
+                                <dt>Specialties</dt>
+                                <dd>
+                                    <span class="tag-list" aria-label="Specialties">
+                                        <span class="tag">Agentic RAG</span>
+                                        <span class="tag">LLM integrations</span>
+                                        <span class="tag">Text-to-3D</span>
+                                        <span class="tag">Computer Vision</span>
+                                    </span>
+                                </dd>
+                            </div>
+                        </dl>
+                        <div class="objective-footer">
+                            <span class="objective-footer-status">FILE_READ // 100%</span>
+                            <span class="objective-footer-cursor" aria-hidden="true"></span>
                         </div>
-                        <div class="fact">
-                            <dt>Experience</dt>
-                            <dd>Developed Odoo and smart farm management systems, integrating Google Maps for operational monitoring.</dd>
-                        </div>
-                        <div class="fact">
-                            <dt>Specialties</dt>
-                            <dd>
-                                <span class="tag-list" aria-label="Specialties">
-                                    <span class="tag">Agentic RAG</span>
-                                    <span class="tag">LLM integrations</span>
-                                    <span class="tag">Text-to-3D</span>
-                                    <span class="tag">Computer Vision</span>
-                                </span>
-                            </dd>
-                        </div>
-                    </dl>
+                    </div>
                 </aside>
             </div>
         </section>
@@ -2044,23 +3095,257 @@
             const navBackdrop = document.getElementById('navBackdrop');
             const backToTop = document.getElementById('backToTop');
             const cursorGlow = document.querySelector('.cursor-glow');
+            const cursorTrail = document.getElementById('cursorTrail');
             const sections = [...document.querySelectorAll('main section[id]')];
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const aiCompanion = document.getElementById('aiCompanion');
+            const aiOrbButton = document.getElementById('aiOrbButton');
+            const aiClose = document.getElementById('aiClose');
+            const aiAssistantCard = document.getElementById('aiAssistantCard');
+            const aiForm = document.getElementById('aiForm');
+            const aiInput = document.getElementById('aiInput');
+            const aiMic = document.getElementById('aiMic');
+            const aiSend = document.getElementById('aiSend');
+            const aiMessages = document.getElementById('aiMessages');
+            const aiStatus = document.querySelector('.ai-assistant-status');
+            const aiEndpoint = window.PORTFOLIO_AI_ENDPOINT || '/api/chat';
+            const aiConversation = [];
+            let startAiListening = null;
 
-            if (cursorGlow && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+            const appendAiMessage = (role, text, isLoading = false) => {
+                const message = document.createElement('article');
+                message.className = `ai-message ${role}${isLoading ? ' is-loading' : ''}`;
+
+                const label = document.createElement('span');
+                label.className = 'ai-message-label';
+                label.textContent = role === 'user' ? 'YOU // INPUT' : 'TIEN // AI';
+
+                const content = document.createElement('p');
+                content.textContent = text;
+                message.append(label, content);
+                aiMessages.append(message);
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+                return message;
+            };
+
+            const resizeAiInput = () => {
+                aiInput.style.height = 'auto';
+                aiInput.style.height = `${Math.min(aiInput.scrollHeight, 86)}px`;
+            };
+
+            const setAiOpen = (isOpen) => {
+                aiCompanion.classList.toggle('is-open', isOpen);
+                aiOrbButton.setAttribute('aria-expanded', String(isOpen));
+                aiOrbButton.setAttribute('aria-label', isOpen ? 'Close voice AI companion' : 'Open voice AI companion');
+                aiAssistantCard.setAttribute('aria-hidden', String(!isOpen));
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+                if (isOpen) {
+                    window.setTimeout(() => {
+                        aiInput.focus();
+                        if (!aiInput.value.trim()) startAiListening?.();
+                    }, 220);
+                }
+            };
+
+            const speakAiResponse = (text) => {
+                if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = navigator.language || 'en-US';
+                utterance.rate = 1.02;
+                utterance.pitch = 1.06;
+                window.speechSynthesis.speak(utterance);
+            };
+
+            const sendAiMessage = async (rawMessage) => {
+                const message = rawMessage.trim();
+                if (!message || aiSend.disabled) return;
+
+                aiConversation.push({ role: 'user', text: message });
+                appendAiMessage('user', message);
+                aiInput.value = '';
+                resizeAiInput();
+                aiSend.disabled = true;
+                aiMic.disabled = true;
+                aiStatus.textContent = 'THINKING // CONNECTING';
+                const loadingMessage = appendAiMessage('assistant', 'Processing your request…', true);
+
+                try {
+                    const response = await fetch(aiEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: aiConversation.slice(-12) })
+                    });
+                    const payload = await response.json().catch(() => ({}));
+                    if (!response.ok) throw new Error(payload.error || 'The AI gateway is unavailable.');
+
+                    const answer = String(payload.text || '').trim() || 'I received your signal but returned no text.';
+                    aiConversation.push({ role: 'model', text: answer });
+                    loadingMessage.remove();
+                    appendAiMessage('assistant', answer);
+                    aiStatus.textContent = 'READY TO LISTEN';
+                    speakAiResponse(answer);
+                } catch (error) {
+                    console.error('AI companion request failed:', error);
+                    aiConversation.pop();
+                    loadingMessage.remove();
+                    appendAiMessage('assistant', 'AI gateway offline. Deploy /api/chat and configure GEMINI_API_KEY to activate my responses.');
+                    aiStatus.textContent = 'GATEWAY OFFLINE';
+                } finally {
+                    aiSend.disabled = false;
+                    aiMic.disabled = false;
+                    aiInput.focus();
+                }
+            };
+
+            if (aiCompanion && aiOrbButton && aiClose && aiAssistantCard && aiForm && aiInput && aiMic && aiSend && aiMessages) {
+                aiOrbButton.addEventListener('click', () => setAiOpen(!aiCompanion.classList.contains('is-open')));
+                aiClose.addEventListener('click', () => setAiOpen(false));
+                aiInput.addEventListener('input', resizeAiInput);
+                aiInput.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        aiForm.requestSubmit();
+                    }
+                });
+                aiForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    sendAiMessage(aiInput.value);
+                });
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    aiMic.hidden = true;
+                } else {
+                    const recognition = new SpeechRecognition();
+                    recognition.continuous = false;
+                    recognition.interimResults = true;
+                    recognition.lang = navigator.language || 'en-US';
+
+                    recognition.addEventListener('start', () => {
+                        aiCompanion.classList.add('is-listening');
+                        aiStatus.textContent = 'LISTENING // SPEAK NOW';
+                        aiMic.classList.add('is-listening');
+                    });
+
+                    recognition.addEventListener('result', (event) => {
+                        const transcript = [...event.results]
+                            .map((result) => result[0].transcript)
+                            .join(' ');
+                        aiInput.value = transcript;
+                        resizeAiInput();
+                        if (event.results[event.results.length - 1].isFinal) {
+                            window.setTimeout(() => aiForm.requestSubmit(), 180);
+                        }
+                    });
+
+                    recognition.addEventListener('error', () => {
+                        aiStatus.textContent = 'VOICE INPUT UNAVAILABLE';
+                    });
+
+                    recognition.addEventListener('end', () => {
+                        aiCompanion.classList.remove('is-listening');
+                        aiMic.classList.remove('is-listening');
+                        if (!aiSend.disabled) aiStatus.textContent = 'READY TO LISTEN';
+                    });
+
+                    const beginAiListening = () => {
+                        try {
+                            recognition.start();
+                        } catch (error) {
+                            console.warn('Voice input is already active.', error);
+                        }
+                    };
+
+                    startAiListening = beginAiListening;
+                    aiMic.addEventListener('click', beginAiListening);
+                }
+            }
+
+            if (cursorGlow && cursorTrail && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+                const trailContext = cursorTrail.getContext('2d');
+                let viewportWidth = 0;
+                let viewportHeight = 0;
+                let pixelRatio = 1;
+                let trailPoints = [];
+
+                const resizeCursorTrail = () => {
+                    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                    viewportWidth = window.innerWidth;
+                    viewportHeight = window.innerHeight;
+                    cursorTrail.width = Math.floor(viewportWidth * pixelRatio);
+                    cursorTrail.height = Math.floor(viewportHeight * pixelRatio);
+                    trailContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                };
+
+                const addTrailPoint = (event) => {
+                    const previousPoint = trailPoints[trailPoints.length - 1];
+                    if (!previousPoint || Math.hypot(event.clientX - previousPoint.x, event.clientY - previousPoint.y) > 5) {
+                        trailPoints.push({ x: event.clientX, y: event.clientY, life: 1 });
+                    }
+
+                    if (trailPoints.length > 30) trailPoints.shift();
+                };
+
+                const renderCursorTrail = () => {
+                    trailContext.clearRect(0, 0, viewportWidth, viewportHeight);
+
+                    if (trailPoints.length > 1) {
+                        trailContext.save();
+                        trailContext.globalCompositeOperation = 'lighter';
+                        trailContext.lineCap = 'square';
+                        trailContext.lineJoin = 'miter';
+
+                        [
+                            { color: '30, 143, 255', width: 13, blur: 22, opacity: 0.11 },
+                            { color: '0, 229, 255', width: 3, blur: 9, opacity: 0.6 }
+                        ].forEach((layer) => {
+                            trailContext.beginPath();
+                            trailPoints.forEach((point, index) => {
+                                if (index === 0) {
+                                    trailContext.moveTo(point.x, point.y);
+                                } else {
+                                    trailContext.lineTo(point.x, point.y);
+                                }
+                            });
+                            trailContext.strokeStyle = `rgba(${layer.color}, ${layer.opacity})`;
+                            trailContext.lineWidth = layer.width;
+                            trailContext.shadowColor = `rgba(${layer.color}, 0.9)`;
+                            trailContext.shadowBlur = layer.blur;
+                            trailContext.stroke();
+                        });
+
+                        trailContext.restore();
+                    }
+
+                    trailPoints = trailPoints
+                        .map((point) => ({ ...point, life: point.life - 0.045 }))
+                        .filter((point) => point.life > 0);
+                    window.requestAnimationFrame(renderCursorTrail);
+                };
+
+                resizeCursorTrail();
+                window.addEventListener('resize', resizeCursorTrail, { passive: true });
+
                 document.addEventListener('pointermove', (event) => {
                     cursorGlow.style.setProperty('--cursor-x', `${event.clientX}px`);
                     cursorGlow.style.setProperty('--cursor-y', `${event.clientY}px`);
                     cursorGlow.classList.add('is-active');
+                    cursorTrail.classList.add('is-active');
+                    addTrailPoint(event);
                 }, { passive: true });
 
                 document.addEventListener('pointerleave', () => {
                     cursorGlow.classList.remove('is-active');
+                    cursorTrail.classList.remove('is-active');
                 });
 
                 window.addEventListener('blur', () => {
                     cursorGlow.classList.remove('is-active');
+                    cursorTrail.classList.remove('is-active');
                 });
+
+                renderCursorTrail();
             }
 
             const setMenu = (isOpen, returnFocus = false) => {
@@ -2115,7 +3400,9 @@
                     const target = document.querySelector(anchor.getAttribute('href'));
                     if (!target) return;
                     event.preventDefault();
-                    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                    const headerOffset = navbar.getBoundingClientRect().height + 76;
+                    const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+                    window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
                 });
             });
 
