@@ -1,6 +1,9 @@
 # Gemini AI Companion setup
 
-The portfolio uses the stable `gemini-3.1-flash-lite` model through the serverless endpoint at `api/chat.js`.
+The portfolio uses two Gemini paths:
+
+- `gemini-3.1-flash-live-preview` for the orb's real-time voice conversation.
+- `gemini-3.1-flash-lite` for the text chat fallback.
 
 ## Vercel deployment
 
@@ -13,6 +16,19 @@ The portfolio uses the stable `gemini-3.1-flash-lite` model through the serverle
 3. Redeploy the project.
 
 The frontend calls `/api/chat` automatically when it is served from the same Vercel project.
+
+## Cloudflare Pages deployment
+
+The `functions/api/` directory contains Cloudflare Pages Functions for both `/api/chat` and `/api/live-token`.
+
+1. Open the `portfolio` Pages project and go to **Settings → Variables and Secrets**.
+2. Add `GEMINI_API_KEY` as a **Secret** for both Production and Preview if you use preview deployments.
+3. Optionally add `AI_ALLOWED_ORIGIN` only when the frontend is hosted on a different origin.
+4. Save the variables and trigger a new deployment.
+
+When the visitor taps the orb, the browser requests a short-lived Live API token from `/api/live-token`. The Gemini API key stays inside the Cloudflare Function and is never sent to the browser. The voice session then connects directly to Gemini over WebSocket for lower latency.
+
+Because the Live model and ephemeral tokens are currently Preview features, a microphone permission prompt is expected the first time the orb is opened.
 
 ## GitHub Pages
 
