@@ -2610,6 +2610,7 @@
         .ai-companion {
             --ai-level: 0;
             --ai-scale: 1;
+            --ai-output-level: 0;
         }
 
         .ai-orb-button {
@@ -2937,6 +2938,105 @@
             }
         }
 
+        /* Voice state choreography: calm intake vs active speech. */
+        [data-ai-state="listening"] .ai-orb-button {
+            animation: aiOrbListeningHalo 2.4s ease-in-out infinite;
+        }
+
+        [data-ai-state="speaking"] .ai-orb-button {
+            animation: none;
+            box-shadow:
+                0 0 0 calc(7px + var(--ai-output-level) * 9px) rgba(0, 229, 255, 0.12),
+                0 0 calc(30px + var(--ai-output-level) * 26px) rgba(0, 229, 255, 0.78),
+                0 0 calc(78px + var(--ai-output-level) * 44px) rgba(30, 143, 255, 0.48);
+            transition: box-shadow 70ms linear;
+        }
+
+        [data-ai-state="listening"] .ai-orb-field {
+            animation: aiListeningBreath 1.8s ease-in-out infinite;
+        }
+
+        [data-ai-state="speaking"] .ai-orb-field {
+            animation: none;
+            transform: scale(calc(1 + var(--ai-output-level) * 0.1));
+            box-shadow:
+                0 0 calc(28px + var(--ai-output-level) * 32px) rgba(0, 229, 255, 0.92),
+                0 0 calc(80px + var(--ai-output-level) * 42px) rgba(30, 143, 255, 0.58),
+                inset 0 0 calc(30px + var(--ai-output-level) * 22px) rgba(0, 229, 255, 0.34);
+            transition: transform 70ms linear, box-shadow 70ms linear;
+        }
+
+        [data-ai-state="listening"] .ai-orb-ring { animation-duration: 2.8s; }
+
+        [data-ai-state="speaking"] .ai-orb-ring {
+            animation: none;
+            opacity: calc(0.2 + var(--ai-output-level) * 0.58);
+            transform: scale(calc(0.82 + var(--ai-output-level) * 0.3));
+            border-width: 1px;
+            transition: opacity 70ms linear, transform 70ms linear;
+        }
+
+        [data-ai-state="listening"] .ai-orb-eq .ai-eq-bar {
+            animation: aiListeningBars 1.8s ease-in-out infinite;
+        }
+
+        [data-ai-state="speaking"] .ai-orb-eq .ai-eq-bar {
+            animation: none;
+            transform: scaleY(1);
+            box-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0, 137, 255, 0.72);
+        }
+
+        [data-ai-state="speaking"] .ai-orb-core {
+            animation: none;
+            transform: scale(calc(var(--ai-scale) * (1 + var(--ai-output-level) * 0.05)));
+            filter: brightness(calc(1 + var(--ai-output-level) * 0.35));
+            transition: transform 70ms linear, filter 70ms linear;
+        }
+
+        @keyframes aiOrbListeningHalo {
+            0%, 100% { box-shadow: 0 0 0 5px rgba(0, 229, 255, 0.06), 0 0 24px rgba(0, 229, 255, 0.58), 0 0 64px rgba(30, 143, 255, 0.3); }
+            50% { box-shadow: 0 0 0 11px rgba(0, 229, 255, 0.1), 0 0 34px rgba(0, 229, 255, 0.78), 0 0 82px rgba(30, 143, 255, 0.42); }
+        }
+
+        @keyframes aiOrbSpeakingHalo {
+            0%, 100% { box-shadow: 0 0 0 8px rgba(0, 229, 255, 0.12), 0 0 34px rgba(0, 229, 255, 0.82), 0 0 88px rgba(30, 143, 255, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 229, 255, 0.2), 0 0 48px rgba(0, 229, 255, 1), 0 0 118px rgba(30, 143, 255, 0.74); }
+        }
+
+        @keyframes aiSpeakingBreath {
+            from { transform: scale(1); }
+            to { transform: scale(1.09); }
+        }
+
+        @keyframes aiListeningBars {
+            0%, 100% { transform: scaleY(0.35); opacity: 0.48; }
+            50% { transform: scaleY(0.72); opacity: 0.78; }
+        }
+
+        @keyframes aiSpeakingBars {
+            0% { transform: scaleY(0.42); }
+            35% { transform: scaleY(1.18); }
+            68% { transform: scaleY(0.62); }
+            100% { transform: scaleY(0.96); }
+        }
+
+        @keyframes aiSpeakingCore {
+            from { filter: brightness(1); transform: scale(var(--ai-scale)); }
+            to { filter: brightness(1.18); transform: scale(calc(var(--ai-scale) * 1.05)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-ai-state="listening"] .ai-orb-button,
+            [data-ai-state="speaking"] .ai-orb-button,
+            [data-ai-state="listening"] .ai-orb-field,
+            [data-ai-state="speaking"] .ai-orb-field,
+            [data-ai-state="listening"] .ai-orb-ring,
+            [data-ai-state="speaking"] .ai-orb-ring,
+            [data-ai-state="listening"] .ai-eq-bar,
+            [data-ai-state="speaking"] .ai-eq-bar,
+            [data-ai-state="speaking"] .ai-orb-core { animation: none !important; }
+        }
+
         /* Keep the portfolio visible while the voice layer floats above it. */
         .ai-companion.is-open {
             inset: 0;
@@ -3061,6 +3161,15 @@
             pointer-events: auto;
         }
 
+        /* Keep the text chat available while the voice orb is active. */
+        .ai-companion.is-open .ai-assistant-card .ai-messages {
+            display: grid;
+        }
+
+        .ai-companion.is-open .ai-assistant-card .ai-assistant-form {
+            display: grid;
+        }
+
         @media (max-width: 760px) {
             .ai-companion.is-open .ai-orb-dock {
                 top: 35%;
@@ -3088,10 +3197,10 @@
             }
         }
 
-        /* Voice mode is intentionally input-free until the orb is closed. */
+        /* Voice mode keeps the chat composer available for text fallback. */
         .ai-companion.is-open .ai-assistant-card .ai-messages,
         .ai-companion.is-open .ai-assistant-card .ai-assistant-form {
-            display: none;
+            display: grid;
         }
 
         @media (max-width: 760px) {
@@ -3133,6 +3242,390 @@
                 inset: -18%;
             }
         }
+
+        .ai-boot-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2200;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(circle at 50% 46%, rgba(0, 137, 255, 0.1), transparent 34rem), rgba(1, 6, 16, 0.84);
+            backdrop-filter: blur(5px) saturate(1.15);
+            transition: opacity 260ms ease, visibility 260ms ease;
+        }
+
+        .ai-boot-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .ai-boot-panel {
+            position: relative;
+            width: min(420px, 100%);
+            overflow: hidden;
+            padding: 25px 27px 22px;
+            border: 1px solid rgba(0, 170, 255, 0.62);
+            border-top: 2px solid var(--cyan);
+            border-left-color: rgba(0, 229, 255, 0.72);
+            border-right-color: rgba(0, 137, 255, 0.48);
+            border-bottom-color: rgba(0, 170, 255, 0.58);
+            border-radius: 7px;
+            background: linear-gradient(145deg, rgba(6, 28, 52, 0.98), rgba(3, 8, 24, 0.98)), repeating-linear-gradient(0deg, rgba(0, 210, 255, 0.05) 0 1px, transparent 1px 5px);
+            background-size: auto, 100% 6px;
+            animation: aiBootPanelPulse 3.8s ease-in-out infinite;
+            box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.16), 0 0 22px rgba(0, 137, 255, 0.32), 0 0 46px rgba(0, 180, 255, 0.24), inset 0 0 36px rgba(0, 229, 255, 0.08);
+        }
+
+        .ai-boot-panel::before,
+        .ai-boot-panel::after {
+            position: absolute;
+            width: 54px;
+            height: 10px;
+            content: "";
+            pointer-events: none;
+        }
+
+        .ai-boot-panel::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid var(--cyan);
+            border-left: 2px solid var(--cyan);
+            filter: drop-shadow(0 0 7px rgba(0, 229, 255, 0.95));
+        }
+
+        .ai-boot-panel::after {
+            right: -1px;
+            bottom: -1px;
+            border-right: 2px solid var(--blue);
+            border-bottom: 2px solid var(--blue);
+            filter: drop-shadow(0 0 7px rgba(0, 137, 255, 0.95));
+        }
+
+        .ai-boot-kicker,
+        .ai-boot-meta,
+        .ai-boot-skip {
+            font-family: "JetBrains Mono", monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .ai-boot-kicker {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--cyan);
+            font-size: 0.66rem;
+        }
+
+        .ai-boot-kicker i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan), 0 0 18px var(--cyan);
+        }
+
+        .ai-boot-panel h2 {
+            margin: 15px 0 8px;
+            color: #eff9ff;
+            font-size: clamp(1.7rem, 4vw, 2.15rem);
+            letter-spacing: 0.06em;
+            line-height: 1;
+        }
+
+        .ai-boot-panel h2 span {
+            color: #66dcff;
+            text-shadow: 0 0 7px rgba(0, 229, 255, 0.95), 0 0 22px rgba(0, 137, 255, 0.76), 0 0 42px rgba(0, 229, 255, 0.36);
+            animation: aiBootTextFlicker 4.6s steps(1, end) infinite;
+        }
+
+        .ai-boot-panel p {
+            max-width: 340px;
+            margin: 0;
+            color: #a9c4d7;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .ai-boot-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 15px;
+            margin: 18px 0;
+            color: #6e9bb8;
+            font-size: 0.56rem;
+        }
+
+        .ai-boot-meta span::before {
+            margin-right: 7px;
+            color: var(--blue);
+            content: "//";
+        }
+
+        .ai-boot-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            min-height: 48px;
+            border: 1px solid var(--cyan);
+            background: linear-gradient(100deg, rgba(0, 137, 255, 0.94), rgba(0, 210, 255, 0.88));
+            color: #031521;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 18px rgba(0, 137, 255, 0.42), 0 0 34px rgba(0, 229, 255, 0.18), inset 0 0 14px rgba(255, 255, 255, 0.18);
+            transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+        }
+
+        .ai-boot-button:hover,
+        .ai-boot-button:focus-visible {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 137, 255, 0.68), 0 0 44px rgba(0, 229, 255, 0.32), inset 0 0 14px rgba(255, 255, 255, 0.24);
+        }
+
+        .ai-boot-button:active { transform: translateY(0); }
+
+        .ai-boot-skip {
+            display: block;
+            margin: 16px auto 0;
+            border: 0;
+            background: transparent;
+            color: #6f8ca0;
+            font-size: 0.6rem;
+            cursor: pointer;
+        }
+
+        .ai-boot-skip:hover,
+        .ai-boot-skip:focus-visible { color: var(--cyan); }
+
+        @keyframes aiBootPanelPulse {
+            0%, 100% { box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.16), 0 0 22px rgba(0, 137, 255, 0.32), 0 0 46px rgba(0, 180, 255, 0.24), inset 0 0 36px rgba(0, 229, 255, 0.08); }
+            50% { box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.3), 0 0 34px rgba(0, 137, 255, 0.56), 0 0 62px rgba(0, 229, 255, 0.36), inset 0 0 46px rgba(0, 229, 255, 0.14); }
+        }
+
+        @keyframes aiBootTextFlicker {
+            0%, 86%, 100% { opacity: 1; text-shadow: 0 0 7px rgba(0, 229, 255, 0.95), 0 0 22px rgba(0, 137, 255, 0.76), 0 0 42px rgba(0, 229, 255, 0.36); }
+            87% { opacity: 0.78; text-shadow: -2px 0 rgba(0, 137, 255, 0.95), 2px 0 rgba(0, 229, 255, 0.9), 0 0 24px rgba(0, 229, 255, 0.95); }
+            88% { opacity: 1; }
+            90% { opacity: 0.9; text-shadow: 2px 0 rgba(0, 137, 255, 0.9), -2px 0 rgba(0, 229, 255, 0.86), 0 0 20px rgba(0, 229, 255, 0.86); }
+        }
+
+        @media (max-width: 560px) {
+            .ai-boot-panel { padding: 24px 20px; }
+            .ai-boot-panel h2 { font-size: 1.72rem; }
+            .ai-boot-panel p { font-size: 0.86rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-boot-panel,
+            .ai-boot-panel h2 span { animation: none; }
+        }
+
+        /* Neon welcome sign: compact, horizontal and LED-lit. */
+        .ai-boot-panel {
+            width: min(620px, 100%);
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .ai-boot-panel::before,
+        .ai-boot-panel::after { display: none; }
+
+        .ai-boot-sign {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            min-height: 174px;
+            overflow: hidden;
+            padding: 30px 28px 24px;
+            border: 1px solid rgba(0, 242, 255, 0.86);
+            border-radius: 19px;
+            background: radial-gradient(ellipse at 50% 42%, rgba(0, 229, 255, 0.12), transparent 58%), linear-gradient(180deg, rgba(3, 27, 45, 0.97), rgba(1, 10, 23, 0.99)), repeating-linear-gradient(0deg, rgba(0, 235, 255, 0.08) 0 1px, transparent 1px 5px);
+            background-size: auto, 100% 6px;
+            color: #e9fcff;
+            cursor: pointer;
+            box-shadow: 0 0 3px rgba(0, 242, 255, 0.95), 0 0 12px rgba(0, 229, 255, 0.78), 0 0 34px rgba(0, 137, 255, 0.46), inset 0 0 28px rgba(0, 229, 255, 0.1);
+            animation: aiNeonSignFlicker 4.2s steps(1, end) infinite;
+        }
+
+        .ai-boot-sign::before {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            border-radius: 13px;
+            box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.12), 0 0 8px rgba(0, 229, 255, 0.12);
+            content: "";
+            pointer-events: none;
+        }
+
+        .ai-boot-sign::after {
+            position: absolute;
+            top: 17px;
+            right: 13%;
+            width: 23px;
+            height: 1px;
+            background: var(--cyan);
+            box-shadow: 0 0 6px var(--cyan), 0 0 14px var(--cyan);
+            content: "";
+            pointer-events: none;
+            animation: aiElectricalSpark 4.2s steps(1, end) infinite;
+        }
+
+        .ai-boot-sign-kicker,
+        .ai-boot-sign-subtitle,
+        .ai-boot-sign-hint {
+            position: relative;
+            z-index: 1;
+            font-family: "JetBrains Mono", monospace;
+            text-transform: uppercase;
+        }
+
+        .ai-boot-sign-kicker {
+            color: rgba(116, 234, 255, 0.72);
+            font-size: 0.54rem;
+            letter-spacing: 0.2em;
+        }
+
+        .ai-boot-sign h2 {
+            position: relative;
+            z-index: 1;
+            margin: 12px 0 9px;
+            color: #eaffff;
+            font-family: "Fira Code", monospace;
+            font-size: clamp(1.45rem, 5vw, 2.45rem);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1;
+            text-shadow: 0 0 4px rgba(226, 255, 255, 0.95), 0 0 11px rgba(0, 229, 255, 0.82), 0 0 26px rgba(0, 137, 255, 0.62);
+        }
+
+        .ai-boot-sign h2 strong {
+            color: #75eaff;
+            font-weight: 900;
+            text-shadow: 0 0 4px rgba(226, 255, 255, 0.95), 0 0 12px rgba(0, 229, 255, 0.9), 0 0 28px rgba(0, 137, 255, 0.72);
+            animation: aiSignTextFlicker 4.2s steps(1, end) infinite;
+        }
+
+        .ai-boot-sign-subtitle {
+            padding: 6px 14px;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+            background: rgba(0, 229, 255, 0.035);
+            color: rgba(185, 244, 255, 0.68);
+            font-size: 0.56rem;
+            letter-spacing: 0.14em;
+        }
+
+        .ai-boot-sign-hint {
+            z-index: 1;
+            margin-top: 14px;
+            padding: 5px 10px;
+            border: 1px solid rgba(0, 229, 255, 0.26);
+            background: rgba(0, 229, 255, 0.04);
+            color: rgba(105, 211, 255, 0.9);
+            font-size: 0.52rem;
+            letter-spacing: 0.16em;
+        }
+
+        .ai-boot-sign-hint i {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 7px var(--cyan), 0 0 16px var(--cyan);
+            animation: aiSignalBlink 4.2s steps(1, end) infinite;
+        }
+
+        .ai-boot-sign:hover,
+        .ai-boot-sign:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 5px rgba(0, 242, 255, 1), 0 0 24px rgba(0, 229, 255, 1), 0 0 58px rgba(0, 137, 255, 0.72), inset 0 0 30px rgba(0, 229, 255, 0.22);
+        }
+
+        .ai-boot-sign:active { transform: scale(0.99); }
+
+        .ai-boot-skip {
+            margin-top: 13px;
+            padding: 5px 11px;
+            border: 1px solid rgba(105, 211, 255, 0.18);
+            background: rgba(0, 229, 255, 0.025);
+        }
+
+        @keyframes aiNeonSignFlicker {
+            0%, 42%, 100% { box-shadow: 0 0 4px rgba(0, 242, 255, 0.95), 0 0 16px rgba(0, 229, 255, 0.9), 0 0 42px rgba(0, 137, 255, 0.56), inset 0 0 24px rgba(0, 229, 255, 0.16); }
+            43% { box-shadow: 0 0 2px rgba(0, 242, 255, 0.68), 0 0 8px rgba(0, 229, 255, 0.58), 0 0 24px rgba(0, 137, 255, 0.32), inset 0 0 14px rgba(0, 229, 255, 0.08); }
+            44% { box-shadow: 0 0 6px rgba(0, 242, 255, 1), 0 0 26px rgba(0, 229, 255, 1), 0 0 60px rgba(0, 137, 255, 0.82), inset 0 0 32px rgba(0, 229, 255, 0.24); }
+            45% { box-shadow: 0 0 1px rgba(0, 242, 255, 0.32), 0 0 4px rgba(0, 229, 255, 0.2), 0 0 12px rgba(0, 137, 255, 0.16), inset 0 0 6px rgba(0, 229, 255, 0.04); }
+            46% { box-shadow: 0 0 5px rgba(0, 242, 255, 1), 0 0 22px rgba(0, 229, 255, 0.96), 0 0 52px rgba(0, 137, 255, 0.72), inset 0 0 28px rgba(0, 229, 255, 0.2); }
+            48% { box-shadow: 0 0 4px rgba(0, 242, 255, 0.95), 0 0 16px rgba(0, 229, 255, 0.9), 0 0 42px rgba(0, 137, 255, 0.56), inset 0 0 24px rgba(0, 229, 255, 0.16); }
+            72% { box-shadow: 0 0 3px rgba(0, 242, 255, 0.8), 0 0 11px rgba(0, 229, 255, 0.72), 0 0 30px rgba(0, 137, 255, 0.4), inset 0 0 17px rgba(0, 229, 255, 0.1); }
+            73% { box-shadow: 0 0 5px rgba(0, 242, 255, 1), 0 0 22px rgba(0, 229, 255, 0.98), 0 0 50px rgba(0, 137, 255, 0.7), inset 0 0 28px rgba(0, 229, 255, 0.2); }
+            74% { box-shadow: 0 0 4px rgba(0, 242, 255, 0.95), 0 0 16px rgba(0, 229, 255, 0.9), 0 0 42px rgba(0, 137, 255, 0.56), inset 0 0 24px rgba(0, 229, 255, 0.16); }
+        }
+
+        @keyframes aiSignTextFlicker {
+            0%, 42%, 100% { opacity: 1; text-shadow: 0 0 5px rgba(226, 255, 255, 0.95), 0 0 14px rgba(0, 229, 255, 0.9), 0 0 30px rgba(0, 137, 255, 0.82); }
+            43% { opacity: 0.72; text-shadow: 0 0 2px rgba(226, 255, 255, 0.7), 0 0 6px rgba(0, 229, 255, 0.5); }
+            44% { opacity: 1; text-shadow: 0 0 7px rgba(226, 255, 255, 1), 0 0 22px rgba(0, 229, 255, 1), 0 0 40px rgba(0, 137, 255, 0.95); }
+            45% { opacity: 0.4; text-shadow: 0 0 1px rgba(226, 255, 255, 0.4); }
+            46% { opacity: 0.95; text-shadow: 0 0 6px rgba(226, 255, 255, 1), 0 0 18px rgba(0, 229, 255, 0.96), 0 0 34px rgba(0, 137, 255, 0.82); }
+            48% { opacity: 1; }
+            72% { opacity: 0.78; text-shadow: 0 0 3px rgba(226, 255, 255, 0.74), 0 0 8px rgba(0, 229, 255, 0.64); }
+            73% { opacity: 1; text-shadow: 0 0 6px rgba(226, 255, 255, 1), 0 0 20px rgba(0, 229, 255, 0.98), 0 0 36px rgba(0, 137, 255, 0.88); }
+        }
+
+        @keyframes aiSignalBlink {
+            0%, 42%, 100% { opacity: 1; transform: scale(1); }
+            43% { opacity: 0.25; transform: scale(0.65); }
+            44% { opacity: 1; transform: scale(1.15); }
+            45% { opacity: 0.4; transform: scale(0.75); }
+            46% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes aiElectricalSpark {
+            0%, 41%, 100% { opacity: 0; transform: scaleX(0.4); }
+            42% { opacity: 1; transform: scaleX(1.1); }
+            43% { opacity: 0.15; transform: scaleX(0.55); }
+            44% { opacity: 1; transform: scaleX(1.35); }
+            45% { opacity: 0; transform: scaleX(0.4); }
+            72% { opacity: 0; }
+            73% { opacity: 0.85; transform: scaleX(0.9); }
+            74% { opacity: 0; }
+        }
+
+        @media (max-width: 560px) {
+            .ai-boot-sign {
+                min-height: 155px;
+                padding: 30px 16px 22px;
+                border-radius: 20px;
+            }
+
+            .ai-boot-sign h2 { margin: 11px 0 8px; font-size: 1.42rem; }
+            .ai-boot-sign-subtitle { font-size: 0.52rem; }
+            .ai-boot-sign-hint { margin-top: 13px; font-size: 0.48rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-boot-sign,
+            .ai-boot-sign::after,
+            .ai-boot-sign h2,
+            .ai-boot-sign-hint i { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -3141,6 +3634,17 @@
     <div class="ambient ambient-pink" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
     <canvas class="cursor-trail-canvas" id="cursorTrail" aria-hidden="true"></canvas>
+
+    <section class="ai-boot-overlay" id="aiBootOverlay" aria-label="Enter Tien's portfolio">
+        <div class="ai-boot-panel" role="dialog" aria-modal="true" aria-labelledby="aiBootTitle">
+            <button class="ai-boot-sign" id="aiBootButton" type="button" aria-label="Enter Tien's portfolio and start the AI companion">
+                <span class="ai-boot-sign-kicker">INCOMING SIGNAL // 001</span>
+                <h2 id="aiBootTitle">HELLO, <strong>VISITOR.</strong></h2>
+                <span class="ai-boot-sign-subtitle">WELCOME TO TIEN'S PORTFOLIO</span>
+            </button>
+            <button class="ai-boot-skip" id="aiBootSkip" type="button">BROWSE SILENTLY</button>
+        </div>
+    </section>
 
     <aside class="ai-companion" id="aiCompanion" data-ai-state="idle" aria-label="AI portfolio companion">
         <div class="ai-orb-dock">
@@ -3171,11 +3675,11 @@
             <div class="ai-messages" id="aiMessages" aria-live="polite" aria-relevant="additions">
                 <article class="ai-message assistant">
                     <span class="ai-message-label">TIEN // AI</span>
-                    <p>Tap the orb to start a live voice session. You can also type a message below.</p>
+                    <p>Voice link online. Type a message or speak to Tien's AI.</p>
                 </article>
             </div>
             <form class="ai-assistant-form" id="aiForm">
-                <textarea class="ai-input" id="aiInput" rows="1" maxlength="2000" placeholder="Ask me anything…" aria-label="Ask the AI companion" required></textarea>
+                <textarea class="ai-input" id="aiInput" rows="1" maxlength="2000" placeholder="Ask me anything..." aria-label="Ask the AI companion" required></textarea>
                 <button class="ai-tool-button" id="aiMic" type="button" aria-label="Use voice input"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
                 <button class="ai-tool-button" id="aiSend" type="submit" aria-label="Send question"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
             </form>
@@ -3680,6 +4184,9 @@
             const cursorTrail = document.getElementById('cursorTrail');
             const sections = [...document.querySelectorAll('main section[id]')];
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const aiBootOverlay = document.getElementById('aiBootOverlay');
+            const aiBootButton = document.getElementById('aiBootButton');
+            const aiBootSkip = document.getElementById('aiBootSkip');
             const aiCompanion = document.getElementById('aiCompanion');
             const aiOrbButton = document.getElementById('aiOrbButton');
             const aiClose = document.getElementById('aiClose');
@@ -3707,6 +4214,8 @@
             let aiLiveOutputMessage = null;
             let aiLiveInputTranscript = '';
             let aiLiveOutputTranscript = '';
+            let aiWelcomeStarted = false;
+            let aiWelcomeSpoken = false;
             let aiLiveStream = null;
             let aiLiveSource = null;
             let aiLiveProcessor = null;
@@ -3716,6 +4225,10 @@
             let aiMicStream = null;
             let aiAudioContext = null;
             let aiAudioFrame = 0;
+            let aiOutputAnalyser = null;
+            let aiOutputMeterData = null;
+            let aiOutputMeterFrame = 0;
+            let aiOutputLevel = 0;
 
             const setAiState = (state, label) => {
                 aiCompanion.dataset.aiState = state;
@@ -3765,6 +4278,51 @@
                 return pcm;
             };
 
+            const stopAiOutputMeter = () => {
+                window.cancelAnimationFrame(aiOutputMeterFrame);
+                aiOutputMeterFrame = 0;
+                aiOutputAnalyser = null;
+                aiOutputMeterData = null;
+                aiOutputLevel = 0;
+                aiCompanion.style.setProperty('--ai-output-level', '0');
+                if (aiCompanion.dataset.aiState === 'speaking') {
+                    setAiState(
+                        aiCompanion.classList.contains('is-open') ? 'listening' : 'idle',
+                        aiCompanion.classList.contains('is-open') ? 'LIVE // LISTENING' : 'STANDBY // TAP ORB'
+                    );
+                }
+            };
+
+            const renderAiOutputMeter = () => {
+                if (!aiOutputAnalyser || !aiOutputMeterData || !aiAudioContext) return;
+                aiOutputAnalyser.getByteFrequencyData(aiOutputMeterData);
+                const average = aiOutputMeterData.reduce((sum, value) => sum + value, 0) / aiOutputMeterData.length / 255;
+                const targetLevel = Math.min(1, average * 2.8);
+                aiOutputLevel += (targetLevel - aiOutputLevel) * 0.18;
+                aiCompanion.style.setProperty('--ai-output-level', aiOutputLevel.toFixed(3));
+                aiCompanion.style.setProperty('--ai-level', aiOutputLevel.toFixed(3));
+                aiCompanion.style.setProperty('--ai-scale', (1 + aiOutputLevel * 0.2).toFixed(3));
+                aiEqBars.forEach((bar, index) => {
+                    const sample = aiOutputMeterData[Math.min(aiOutputMeterData.length - 1, (index + 1) * 2)] / 255;
+                    bar.style.height = `${Math.max(4, 7 + sample * 40)}px`;
+                });
+                if (!aiPlaybackSources.size) {
+                    stopAiOutputMeter();
+                    return;
+                }
+                aiOutputMeterFrame = window.requestAnimationFrame(renderAiOutputMeter);
+            };
+
+            const ensureAiOutputAnalyser = (audioContext) => {
+                if (aiOutputAnalyser && aiOutputAnalyser.context === audioContext) return aiOutputAnalyser;
+                aiOutputAnalyser = audioContext.createAnalyser();
+                aiOutputAnalyser.fftSize = 64;
+                aiOutputAnalyser.smoothingTimeConstant = 0.68;
+                aiOutputMeterData = new Uint8Array(aiOutputAnalyser.frequencyBinCount);
+                aiOutputAnalyser.connect(audioContext.destination);
+                return aiOutputAnalyser;
+            };
+
             const clearAiPlayback = () => {
                 aiPlaybackSources.forEach((source) => {
                     try { source.stop(); } catch (error) { /* Already stopped. */ }
@@ -3772,26 +4330,39 @@
                 });
                 aiPlaybackSources.clear();
                 aiPlaybackCursor = 0;
+                stopAiOutputMeter();
+            };
+
+            const ensureAiAudioContext = () => {
+                if (aiAudioContext && aiAudioContext.state !== 'closed') return aiAudioContext;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) throw new Error('This browser does not provide Web Audio.');
+                aiAudioContext = new AudioContext();
+                return aiAudioContext;
             };
 
             const playLiveAudio = (base64) => {
-                if (!base64 || !aiAudioContext || aiAudioContext.state === 'closed') return;
+                if (!base64) return;
+                let audioContext;
+                try { audioContext = ensureAiAudioContext(); } catch (error) { return; }
                 const pcm = base64ToInt16(base64);
                 if (!pcm.length) return;
-                const audioBuffer = aiAudioContext.createBuffer(1, pcm.length, 24000);
+                const audioBuffer = audioContext.createBuffer(1, pcm.length, 24000);
                 const channel = audioBuffer.getChannelData(0);
                 for (let index = 0; index < pcm.length; index += 1) channel[index] = pcm[index] / 0x8000;
 
-                const source = aiAudioContext.createBufferSource();
+                const source = audioContext.createBufferSource();
                 source.buffer = audioBuffer;
-                source.connect(aiAudioContext.destination);
-                const startAt = Math.max(aiAudioContext.currentTime, aiPlaybackCursor);
+                source.connect(ensureAiOutputAnalyser(audioContext));
+                const startAt = Math.max(audioContext.currentTime, aiPlaybackCursor);
                 source.start(startAt);
                 aiPlaybackCursor = startAt + audioBuffer.duration;
                 aiPlaybackSources.add(source);
+                if (!aiOutputMeterFrame) renderAiOutputMeter();
                 source.addEventListener('ended', () => {
                     aiPlaybackSources.delete(source);
                     source.disconnect();
+                    if (!aiPlaybackSources.size) stopAiOutputMeter();
                 }, { once: true });
             };
 
@@ -3831,7 +4402,7 @@
                     }
                 });
                 aiMicStream = aiLiveStream;
-                aiAudioContext = new AudioContext();
+                aiAudioContext = ensureAiAudioContext();
                 await aiAudioContext.resume();
 
                 const analyser = aiAudioContext.createAnalyser();
@@ -3950,6 +4521,7 @@
                         for (const part of serverContent.modelTurn.parts) {
                             if (part.inlineData?.data) {
                                 aiSpeechActive = true;
+                                if (!aiWelcomeSpoken && !aiCompanion.classList.contains('is-open')) aiWelcomeSpoken = true;
                                 setAiState('speaking', 'LIVE // RESPONDING');
                                 playLiveAudio(part.inlineData.data);
                             }
@@ -3958,11 +4530,17 @@
 
                     if (serverContent.turnComplete) {
                         aiSpeechActive = false;
+                        aiWelcomeStarted = false;
                         aiLiveInputMessage = null;
                         aiLiveOutputMessage = null;
                         aiLiveInputTranscript = '';
                         aiLiveOutputTranscript = '';
-                        if (aiCompanion.classList.contains('is-open')) setAiState('listening', 'LIVE // LISTENING');
+                        if (!aiPlaybackSources.size) {
+                            setAiState(
+                                aiCompanion.classList.contains('is-open') ? 'listening' : 'idle',
+                                aiCompanion.classList.contains('is-open') ? 'LIVE // LISTENING' : 'STANDBY // TAP ORB'
+                            );
+                        }
                     }
                 }
             };
@@ -3973,12 +4551,33 @@
                 return true;
             };
 
-            const connectLiveSession = async () => {
-                if (aiLiveSetupReady && aiLiveSocket?.readyState === WebSocket.OPEN) return true;
-                if (aiLiveConnectPromise) return aiLiveConnectPromise;
+            const readLiveMessage = async (data) => {
+                if (typeof data === 'string') return data;
+                if (typeof Blob !== 'undefined' && data instanceof Blob) return data.text();
+                if (data instanceof ArrayBuffer) return new TextDecoder().decode(data);
+                if (ArrayBuffer.isView(data)) return new TextDecoder().decode(data);
+                return '';
+            };
+
+            const connectLiveSession = async (startMicrophone = true, greetingText = '') => {
+                if (aiLiveSetupReady && aiLiveSocket?.readyState === WebSocket.OPEN) {
+                    if (startMicrophone && !aiLiveStream) {
+                        await startLiveAudioPipeline();
+                        setAiState('listening', 'LIVE // LISTENING');
+                    }
+                    return true;
+                }
+                if (aiLiveConnectPromise) {
+                    await aiLiveConnectPromise;
+                    if (startMicrophone && !aiLiveStream) {
+                        await startLiveAudioPipeline();
+                        setAiState('listening', 'LIVE // LISTENING');
+                    }
+                    return true;
+                }
 
                 aiLiveConnectPromise = (async () => {
-                    setAiState('thinking', 'LIVE // CONNECTING');
+                    setAiState('thinking', startMicrophone ? 'LIVE // CONNECTING' : 'WELCOME // CONNECTING');
                     const tokenResponse = await fetch(aiLiveTokenEndpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' }
@@ -4010,9 +4609,15 @@
                                 }
                             }));
                         });
-                        socket.addEventListener('message', (event) => {
+                        socket.addEventListener('message', async (event) => {
                             let response;
-                            try { response = JSON.parse(event.data); } catch (error) { return; }
+                            try {
+                                const rawMessage = await readLiveMessage(event.data);
+                                response = JSON.parse(rawMessage);
+                            } catch (error) {
+                                console.warn('Gemini Live message could not be parsed:', error);
+                                return;
+                            }
                             handleLiveServerMessage(response);
                             if (response.setupComplete && !setupFinished) {
                                 setupFinished = true;
@@ -4037,10 +4642,16 @@
 
                     await setupPromise;
                     aiLiveSetupReady = true;
-                    await startLiveAudioPipeline();
-                    setAiState('listening', 'LIVE // LISTENING');
-                    if (!aiLiveGreetingSent) {
-                        sendLiveText('Greet the visitor with one short, warm spoken sentence. Mention that you are ready to answer questions about Tien and his portfolio.');
+                    if (startMicrophone) {
+                        await startLiveAudioPipeline();
+                        setAiState('listening', 'LIVE // LISTENING');
+                    } else {
+                        ensureAiAudioContext();
+                        setAiState('thinking', 'WELCOME // ONLINE');
+                    }
+                    const welcomeMessage = greetingText || 'Greet the visitor with one short, warm spoken sentence. Mention that you are ready to answer questions about Tien and his portfolio.';
+                    if (!aiLiveGreetingSent && (greetingText || startMicrophone)) {
+                        sendLiveText(welcomeMessage);
                         aiLiveGreetingSent = true;
                     }
                     return true;
@@ -4091,6 +4702,17 @@
                 }
             };
 
+            const startAiLiveWelcome = () => {
+                if (aiWelcomeStarted || aiWelcomeSpoken) return;
+                aiWelcomeStarted = true;
+                void connectLiveSession(false, 'Say exactly one short sentence: "Hello, Tien. Welcome to my portfolio."')
+                    .catch((error) => {
+                        console.error('Gemini Live welcome failed:', error);
+                        aiWelcomeStarted = false;
+                        if (!aiCompanion.classList.contains('is-open')) setAiState('idle', 'STANDBY // TAP ORB');
+                    });
+            };
+
             const speakAiResponse = (text) => {
                 if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
                     aiSpeechActive = false;
@@ -4134,7 +4756,7 @@
                 resizeAiInput();
                 aiSend.disabled = true;
                 setAiState('thinking', 'THINKING // CONNECTING');
-                const loadingMessage = appendAiMessage('assistant', 'Processing your request…', true);
+                const loadingMessage = appendAiMessage('assistant', 'Processing your request...', true);
 
                 try {
                     const response = await fetch(aiEndpoint, {
@@ -4183,6 +4805,27 @@
                     else void connectLiveSession().catch(() => setAiState('listening', 'LIVE // UNAVAILABLE'));
                 });
             }
+
+            const completeAiBoot = () => {
+                aiBootOverlay?.classList.add('is-hidden');
+            };
+
+            if (aiBootOverlay && aiBootButton) {
+                aiBootButton.addEventListener('click', () => {
+                    completeAiBoot();
+                    setAiOpen(true);
+                });
+                aiBootSkip?.addEventListener('click', () => {
+                    completeAiBoot();
+                    setAiState('idle', 'STANDBY // TAP ORB');
+                });
+            } else {
+                window.setTimeout(startAiLiveWelcome, 900);
+            }
+
+            document.addEventListener('pointerdown', () => {
+                if (aiAudioContext?.state === 'suspended') void aiAudioContext.resume();
+            }, { once: true, passive: true });
 
             if (cursorGlow && cursorTrail && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
                 const trailContext = cursorTrail.getContext('2d');
@@ -4405,7 +5048,7 @@
 
                 submitButton.disabled = true;
                 submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending…';
-                formStatus.textContent = 'Connecting to mail gateway…';
+                formStatus.textContent = 'Connecting to mail gateway...';
                 formStatus.className = 'form-status';
 
                 try {
