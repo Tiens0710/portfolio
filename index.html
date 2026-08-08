@@ -4002,7 +4002,7 @@
                             socket.send(JSON.stringify({
                                 setup: {
                                     model: `models/${aiLiveModel}`,
-                                    responseModalities: ['AUDIO'],
+                                    generationConfig: { responseModalities: ['AUDIO'] },
                                     inputAudioTranscription: {},
                                     outputAudioTranscription: {},
                                     sessionResumption: {},

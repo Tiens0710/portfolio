@@ -30,6 +30,25 @@ When the visitor taps the orb, the browser requests a short-lived Live API token
 
 Because the Live model and ephemeral tokens are currently Preview features, a microphone permission prompt is expected the first time the orb is opened.
 
+## Local testing
+
+1. Copy `.dev.vars.example` to `.dev.vars`.
+2. Put your Gemini API key in `.dev.vars`:
+
+```text
+GEMINI_API_KEY=your_key_here
+```
+
+3. From the project folder, run:
+
+```bash
+npx wrangler pages dev .
+```
+
+4. Open the local HTTPS/localhost URL printed by Wrangler, then tap the orb and allow microphone access.
+
+`.dev.vars` is ignored by Git and must never be committed.
+
 ## GitHub Pages
 
 GitHub Pages only serves static files and cannot run `api/chat.js`. Host the `api` folder on Vercel or another serverless provider, then set this before the main inline script in `index.html`:
