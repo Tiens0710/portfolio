@@ -533,58 +533,48 @@
             overflow: clip;
         }
 
-        .hero-banner::before {
+        .hero-banner-art {
             position: absolute;
             z-index: -1;
             inset: 0;
-            background: linear-gradient(90deg, rgba(5, 8, 15, 0.56), transparent 74%),
-                url("assets/portfolio-hero.webp") center 32% / cover no-repeat;
-            mask-image: linear-gradient(to bottom, #000 0%, #000 69%, transparent 100%);
+            background: linear-gradient(90deg, rgba(5, 8, 15, 0.76), transparent 80%),
+                url("assets/portfolio-robot-bay.webp") center 51% / cover no-repeat;
+            mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
             pointer-events: none;
-            content: "";
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            .hero-banner::before {
-                transform-origin: 76% 40%;
-                animation: hero-banner-drift 18s ease-in-out infinite alternate;
-            }
-
-            .hero-banner::after {
-                position: absolute;
-                z-index: -1;
-                inset: 0 0 8% 44%;
-                background: linear-gradient(112deg, transparent 38%, rgba(47, 174, 255, 0.12) 47%, rgba(142, 228, 255, 0.34) 50%, transparent 59%);
-                mask-image: radial-gradient(ellipse at 62% 40%, #000 24%, transparent 74%);
-                pointer-events: none;
-                content: "";
-                animation: hero-banner-scan 10s ease-in-out infinite;
-            }
+        .hero-robot-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.54;
         }
 
-        @keyframes hero-banner-drift {
-            from { transform: scale(1.015); }
-            to { transform: translate3d(-0.8%, 0.6%, 0) scale(1.075); }
+        .hero-robot-stage canvas,
+        .hero-robot-fallback {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
-        @keyframes hero-banner-scan {
-            0% { transform: translateX(-20%); opacity: 0; }
-            14% { opacity: 0.9; }
-            32%, 100% { transform: translateX(25%); opacity: 0; }
+        .hero-robot-fallback {
+            object-fit: contain;
+        }
+
+        .hero-robot-stage.is-ready .hero-robot-fallback {
+            display: none;
         }
 
         @media (max-width: 760px) {
-            .hero-banner::before {
-                bottom: auto;
-                height: min(500px, 80%);
-                background: linear-gradient(90deg, rgba(5, 8, 15, 0.81), rgba(5, 8, 15, 0.24)),
-                    url("assets/portfolio-hero.webp") 73% top / cover no-repeat;
-                mask-image: linear-gradient(to bottom, #000, #000 43%, transparent 100%);
+            .hero-banner-art {
+                background: linear-gradient(90deg, rgba(5, 8, 15, 0.88), rgba(5, 8, 15, 0.47)),
+                    url("assets/portfolio-robot-bay.webp") 76% center / cover no-repeat;
             }
 
-            .hero-banner::after {
-                inset: 0 0 auto 48%;
-                height: min(330px, 50%);
+            .hero-robot-stage {
+                width: min(100%, 520px);
+                margin-inline: auto;
             }
         }
 
@@ -718,37 +708,16 @@
             justify-self: end;
         }
 
+        .portfolio-terminal-row .terminal-panel {
+            width: min(100%, 670px);
+            margin-inline: auto;
+            border-radius: 12px;
+        }
+
         .terminal-illustration {
             display: block;
             width: 100%;
             height: auto;
-        }
-
-        .neon-banner {
-            display: none;
-        }
-
-        .hero .terminal-panel {
-            width: 100%;
-            padding: 0;
-            overflow: hidden;
-            border: 1px solid rgba(30, 143, 255, 0.44);
-            border-radius: 14px;
-            background: #0d1117;
-            box-shadow:
-                0 0 0 1px rgba(30, 143, 255, 0.08),
-                0 0 26px rgba(30, 143, 255, 0.2),
-                0 18px 58px rgba(0, 0, 0, 0.34),
-                inset 0 0 30px rgba(30, 143, 255, 0.06);
-            outline: 1px solid rgba(0, 229, 255, 0.1);
-            outline-offset: 4px;
-        }
-
-        .hero .terminal-panel::before,
-        .hero .terminal-panel::after {
-            display: block;
-            width: 42px;
-            height: 42px;
         }
 
         .terminal-panel,
@@ -1181,32 +1150,6 @@
         .objective-panel {
             padding: 0;
             overflow: hidden;
-        }
-
-        .objective-terminal-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 48px;
-            padding: 0 20px;
-            border-bottom: 1px solid var(--line-soft);
-            background: rgba(0, 0, 0, 0.24);
-            color: var(--muted);
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.62rem;
-        }
-
-        .objective-terminal-header .terminal-lights {
-            flex: 0 0 auto;
-        }
-
-        .objective-terminal-header .terminal-title {
-            flex: 1;
-        }
-
-        .objective-state {
-            color: var(--cyan);
-            letter-spacing: 0.1em;
         }
 
         .objective-body {
@@ -1783,10 +1726,6 @@
                 max-width: 760px;
             }
 
-            .hero .terminal-panel {
-                width: min(100%, 720px);
-            }
-
             .hero-console {
                 max-width: 720px;
                 justify-self: start;
@@ -1928,15 +1867,6 @@
                 flex-direction: column;
             }
 
-            .objective-terminal-header {
-                flex-wrap: wrap;
-                min-height: 58px;
-                padding-block: 10px;
-            }
-
-            .objective-terminal-header .terminal-title {
-                min-width: 0;
-            }
 
             .field.full {
                 grid-column: auto;
@@ -3084,6 +3014,18 @@
             display: none;
         }
 
+        .ai-companion.is-open .ai-close {
+            position: absolute;
+            z-index: 4;
+            top: max(16px, env(safe-area-inset-top));
+            right: max(16px, env(safe-area-inset-right));
+            width: 44px;
+            height: 44px;
+            background: #06121e;
+            font-size: 1.45rem;
+            pointer-events: auto;
+        }
+
         .ai-companion.is-open .ai-messages,
         .ai-companion.is-open .ai-assistant-form {
             display: none;
@@ -3659,6 +3601,7 @@
             </button>
         </div>
         <section class="ai-assistant-card" id="aiAssistantCard" role="dialog" aria-modal="true" aria-hidden="true" aria-label="AI assistant chat">
+            <button class="ai-close" id="aiClose" type="button" aria-label="Close AI companion"><span aria-hidden="true">&times;</span></button>
             <header class="ai-assistant-header">
                 <div>
                     <div class="ai-assistant-heading">
@@ -3667,7 +3610,6 @@
                     </div>
                     <span class="ai-assistant-status">STANDBY // TAP ORB</span>
                 </div>
-                <button class="ai-close" id="aiClose" type="button" aria-label="Minimize AI companion"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
             </header>
             <div class="ai-messages" id="aiMessages" aria-live="polite" aria-relevant="additions">
                 <article class="ai-message assistant">
@@ -3716,6 +3658,7 @@
 
     <main id="main-content">
         <div class="hero-banner">
+            <div class="hero-banner-art" aria-hidden="true"></div>
         <section class="hero container" id="home" aria-labelledby="hero-title">
             <div class="hero-copy reveal is-visible">
                 <h1 id="hero-title"><span>Nguyễn Nhật Tiến</span></h1>
@@ -3727,169 +3670,65 @@
                 </div>
             </div>
 
-            <div class="hero-console reveal is-visible" aria-label="Personal system information">
-                <svg class="neon-banner" viewBox="0 0 820 160" role="img" aria-labelledby="neonBannerTitle neonBannerDesc">
-                    <title id="neonBannerTitle">Nguyễn Nhật Tiến</title>
-                    <desc id="neonBannerDesc">Cyan neon nameplate with subtle flicker and glitch effects.</desc>
-                    <defs>
-                        <filter id="neonGlow" x="-80%" y="-80%" width="260%" height="260%">
-                            <feGaussianBlur stdDeviation="3" result="blur1" />
-                            <feGaussianBlur stdDeviation="9" result="blur2" />
-                            <feGaussianBlur stdDeviation="20" result="blur3" />
-                            <feGaussianBlur stdDeviation="36" result="blur4" />
-                            <feMerge>
-                                <feMergeNode in="blur4" />
-                                <feMergeNode in="blur3" />
-                                <feMergeNode in="blur2" />
-                                <feMergeNode in="blur1" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                        <filter id="neonGlowFrame" x="-50%" y="-50%" width="200%" height="200%">
-                            <feGaussianBlur stdDeviation="3" result="frameBlur1" />
-                            <feGaussianBlur stdDeviation="9" result="frameBlur2" />
-                            <feMerge>
-                                <feMergeNode in="frameBlur2" />
-                                <feMergeNode in="frameBlur1" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                        <linearGradient id="neonBackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#00fff0" />
-                            <stop offset="50%" stop-color="#1affd9" />
-                            <stop offset="100%" stop-color="#00e0c0" />
-                        </linearGradient>
-                        <linearGradient id="neonFrontGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#7dfff5" />
-                            <stop offset="50%" stop-color="#2bffe0" />
-                            <stop offset="100%" stop-color="#00ffc8" />
-                        </linearGradient>
-                        <pattern id="neonScanPattern" width="4" height="4" patternUnits="userSpaceOnUse">
-                            <rect width="4" height="2" fill="#000000" opacity="0.12" />
-                        </pattern>
-                        <style>
-                            @keyframes neonSvgFlicker {
-                                0% { opacity: 1; }
-                                2% { opacity: 0.4; }
-                                4%, 8% { opacity: 1; }
-                                9% { opacity: 0.3; }
-                                10%, 70% { opacity: 1; }
-                                72% { opacity: 0.5; }
-                                74%, 100% { opacity: 1; }
-                            }
-
-                            @keyframes neonSvgGlitchShift {
-                                0%, 90%, 100% { transform: translate(0, 0); }
-                                91% { transform: translate(-2px, 1px); }
-                                92% { transform: translate(2px, -1px); }
-                                93% { transform: translate(0, 0); }
-                            }
-
-                            @keyframes neonSvgFramePulse {
-                                0%, 100% { opacity: 0.85; }
-                                50% { opacity: 1; }
-                            }
-
-                            .neon-svg-layer-back {
-                                font-family: "Fira Code", "Courier New", monospace;
-                                font-size: 46px;
-                                font-weight: 900;
-                                letter-spacing: 4px;
-                                fill: url(#neonBackGradient);
-                                filter: url(#neonGlow);
-                                opacity: 0.7;
-                                animation: neonSvgGlitchShift 5s infinite;
-                            }
-
-                            .neon-svg-layer-front {
-                                font-family: "Fira Code", "Courier New", monospace;
-                                font-size: 46px;
-                                font-weight: 900;
-                                letter-spacing: 4px;
-                                fill: url(#neonFrontGradient);
-                                filter: url(#neonGlow);
-                                animation: neonSvgFlicker 4s infinite;
-                            }
-
-                            .neon-svg-frame-back {
-                                fill: none;
-                                stroke: #00b8a0;
-                                stroke-width: 1.8;
-                                filter: url(#neonGlowFrame);
-                                opacity: 0.6;
-                                animation: neonSvgGlitchShift 5s infinite;
-                            }
-
-                            .neon-svg-frame-front {
-                                fill: none;
-                                stroke: #1affd9;
-                                stroke-width: 1.8;
-                                filter: url(#neonGlowFrame);
-                                animation: neonSvgFramePulse 3s infinite ease-in-out, neonSvgGlitchShift 5s infinite;
-                            }
-                        </style>
-                    </defs>
-                    <rect width="820" height="160" fill="#05010a" />
-                    <rect x="20" y="20" width="780" height="120" rx="18" class="neon-svg-frame-back" />
-                    <rect x="20" y="20" width="780" height="120" rx="18" class="neon-svg-frame-front" />
-                    <text x="412" y="92" text-anchor="middle" class="neon-svg-layer-back">Nguyễn Nhật Tiến</text>
-                    <text x="410" y="92" text-anchor="middle" class="neon-svg-layer-front">Nguyễn Nhật Tiến</text>
-                    <rect width="820" height="160" fill="#00fff0" opacity="0.04" />
-                    <rect width="820" height="160" fill="url(#neonScanPattern)" />
-                </svg>
-
-                <div class="terminal-panel">
-                    <svg class="terminal-illustration" viewBox="0 0 820 320" role="img" aria-labelledby="terminalTitle terminalDesc">
-                        <title id="terminalTitle">Animated portfolio terminal</title>
-                        <desc id="terminalDesc">Terminal animation showing Nguyễn Nhật Tiến's role, education and availability.</desc>
-                        <defs>
-                            <filter id="terminalCommandGlow" x="-20%" y="-60%" width="140%" height="220%">
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="commandGlow" />
-                                <feMerge>
-                                    <feMergeNode in="commandGlow" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                            <clipPath id="terminalClip0"><rect x="184" y="44" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.05;0.18;1" values="0;0;58;58" /></rect></clipPath>
-                            <clipPath id="terminalClip1"><rect x="18" y="72" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.195;0.1951;1" values="0;0;399.6;399.6" /></rect></clipPath>
-                            <clipPath id="terminalClip2"><rect x="184" y="100" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;0.39;1" values="0;0;112;112" /></rect></clipPath>
-                            <clipPath id="terminalClip3"><rect x="18" y="128" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.405;0.4051;1" values="0;0;390.4;390.4" /></rect></clipPath>
-                            <clipPath id="terminalClip4"><rect x="184" y="156" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.46;0.62;1" values="0;0;159;159" /></rect></clipPath>
-                            <clipPath id="terminalClip5"><rect x="18" y="184" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.635;0.6351;1" values="0;0;408.8;408.8" /></rect></clipPath>
-                            <clipPath id="terminalClip6"><rect x="18" y="212" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.635;0.6351;1" values="0;0;390.4;390.4" /></rect></clipPath>
-                            <clipPath id="terminalClip7"><rect x="184" y="240" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.71;0.87;1" values="0;0;131;131" /></rect></clipPath>
-                            <clipPath id="terminalClip8"><rect x="18" y="268" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.885;0.8851;1" values="0;0;381.2;381.2" /></rect></clipPath>
-                        </defs>
-                        <rect width="820" height="320" rx="10" fill="#0d1117" />
-                        <rect width="820" height="34" rx="10" fill="#161b22" />
-                        <rect y="22" width="820" height="12" fill="#161b22" />
-                        <circle cx="20" cy="17" r="5" fill="#ff5f56" />
-                        <circle cx="36" cy="17" r="5" fill="#ffbd2e" />
-                        <circle cx="52" cy="17" r="5" fill="#1e8fff" />
-                        <text x="90" y="22" font-family="'Fira Code', monospace" font-size="12" fill="#7895ad">tien@portfolio: ~/current_focus</text>
-                        <text x="18" y="64" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff">tien@portfolio:~$</text>
-                        <text x="184" y="64" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip0)">whoami</text>
-                        <text x="18" y="92" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip1)">Nguyen Nhat Tien - Computer Science Student</text>
-                        <text x="18" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.245;0.25;1" values="0;0;1;1" /></text>
-                        <text x="184" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip2)">cat role.txt</text>
-                        <text x="18" y="148" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip3)">AI Engineer / Software Engineer</text>
-                        <text x="18" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.455;0.46;1" values="0;0;1;1" /></text>
-                        <text x="184" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip4)">cat education.txt</text>
-                        <text x="18" y="204" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip5)">Can Tho University of Technology (2022-2027)</text>
-                        <text x="18" y="232" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip6)">GPA: 3.55/4.0 | TOEIC: 735</text>
-                        <text x="18" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.705;0.71;1" values="0;0;1;1" /></text>
-                        <text x="184" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip7)">cat status.txt</text>
-                        <text x="18" y="288" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip8)">[OPEN] AI / Software Engineer roles</text>
-                        <rect width="8" height="18" fill="#1e8fff">
-                            <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="184;242;184;296;184;343;184;315;315" />
-                            <animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="48;48;104;104;160;160;244;244;244" />
-                            <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.045;0.05;0.18;0.185;0.245;0.25;0.39;0.395;0.455;0.46;0.62;0.625;0.705;0.71;0.87;0.875;1" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" />
-                        </rect>
-                    </svg>
+            <div class="hero-console reveal is-visible" aria-label="Robot display">
+                <div class="hero-robot-stage" aria-hidden="true">
+                    <img class="hero-robot-fallback" src="assets/portfolio-robot-fallback.webp" width="700" height="525" alt="">
                 </div>
             </div>
         </section>
 
+        </div>
+
+        <div class="container portfolio-terminal-row">
+            <div class="terminal-panel reveal">
+            <svg class="terminal-illustration" viewBox="0 0 550 320" role="img" aria-labelledby="terminalTitle terminalDesc">
+                <title id="terminalTitle">Animated portfolio terminal</title>
+                <desc id="terminalDesc">Terminal animation showing Nguyễn Nhật Tiến's role, education and availability.</desc>
+                <defs>
+                    <filter id="terminalCommandGlow" x="-20%" y="-60%" width="140%" height="220%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="commandGlow" />
+                        <feMerge>
+                            <feMergeNode in="commandGlow" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                    <clipPath id="terminalClip0"><rect x="184" y="44" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.05;0.18;1" values="0;0;58;58" /></rect></clipPath>
+                    <clipPath id="terminalClip1"><rect x="18" y="72" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.195;0.1951;1" values="0;0;399.6;399.6" /></rect></clipPath>
+                    <clipPath id="terminalClip2"><rect x="184" y="100" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;0.39;1" values="0;0;112;112" /></rect></clipPath>
+                    <clipPath id="terminalClip3"><rect x="18" y="128" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.405;0.4051;1" values="0;0;390.4;390.4" /></rect></clipPath>
+                    <clipPath id="terminalClip4"><rect x="184" y="156" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.46;0.62;1" values="0;0;159;159" /></rect></clipPath>
+                    <clipPath id="terminalClip5"><rect x="18" y="184" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.635;0.6351;1" values="0;0;408.8;408.8" /></rect></clipPath>
+                    <clipPath id="terminalClip6"><rect x="18" y="212" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.635;0.6351;1" values="0;0;390.4;390.4" /></rect></clipPath>
+                    <clipPath id="terminalClip7"><rect x="184" y="240" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.71;0.87;1" values="0;0;131;131" /></rect></clipPath>
+                    <clipPath id="terminalClip8"><rect x="18" y="268" height="28" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.885;0.8851;1" values="0;0;381.2;381.2" /></rect></clipPath>
+                </defs>
+                <rect width="550" height="320" rx="10" fill="#0d1117" />
+                <rect width="550" height="34" rx="10" fill="#161b22" />
+                <rect y="22" width="550" height="12" fill="#161b22" />
+                <circle cx="20" cy="17" r="5" fill="#ff5f56" />
+                <circle cx="36" cy="17" r="5" fill="#ffbd2e" />
+                <circle cx="52" cy="17" r="5" fill="#1e8fff" />
+                <text x="90" y="22" font-family="'Fira Code', monospace" font-size="12" fill="#7895ad">tien@portfolio: ~/current_focus</text>
+                <text x="18" y="64" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff">tien@portfolio:~$</text>
+                <text x="184" y="64" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip0)">whoami</text>
+                <text x="18" y="92" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip1)">Nguyen Nhat Tien - Computer Science Student</text>
+                <text x="18" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.245;0.25;1" values="0;0;1;1" /></text>
+                <text x="184" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip2)">cat role.txt</text>
+                <text x="18" y="148" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip3)">AI Engineer / Software Engineer</text>
+                <text x="18" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.455;0.46;1" values="0;0;1;1" /></text>
+                <text x="184" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip4)">cat education.txt</text>
+                <text x="18" y="204" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip5)">Can Tho University of Technology (2022-2027)</text>
+                <text x="18" y="232" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip6)">GPA: 3.55/4.0 | TOEIC: 735</text>
+                <text x="18" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.705;0.71;1" values="0;0;1;1" /></text>
+                <text x="184" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip7)">cat status.txt</text>
+                <text x="18" y="288" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip8)">[OPEN] AI / Software Engineer roles</text>
+                <rect width="8" height="18" fill="#1e8fff">
+                    <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="184;242;184;296;184;343;184;315;315" />
+                    <animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="48;48;104;104;160;160;244;244;244" />
+                    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.045;0.05;0.18;0.185;0.245;0.25;0.39;0.395;0.455;0.46;0.62;0.625;0.705;0.71;0.87;0.875;1" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" />
+                </rect>
+            </svg>
+            </div>
         </div>
 
         <section class="section container" id="about" aria-labelledby="about-title">
@@ -3931,14 +3770,13 @@
                 </article>
 
                 <aside class="panel objective-panel reveal">
-                    <div class="objective-terminal-header">
+                    <div class="terminal-header">
                         <div class="terminal-lights" aria-hidden="true"><span class="terminal-light"></span><span class="terminal-light"></span><span class="terminal-light"></span></div>
                         <span class="terminal-title">tien@portfolio: ~/identity</span>
-                        <span class="objective-state">NODE_01</span>
                     </div>
                     <div class="objective-body">
                         <div class="objective-command"><span class="terminal-prompt">$</span> cat career_objective.txt</div>
-                        <h3 class="panel-title"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> career_objective.txt</h3>
+                        <h3 class="panel-title">Career objective</h3>
                         <dl class="fact-list">
                             <div class="fact">
                                 <dt>Objective</dt>
@@ -4327,6 +4165,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             let aiLiveSocket = null;
             let aiLiveSetupReady = false;
             let aiLiveConnectPromise = null;
+            let aiLiveSessionId = 0;
             let aiLiveGreetingSent = false;
             let aiLiveInputMessage = null;
             let aiLiveOutputMessage = null;
@@ -4511,22 +4350,28 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                 aiCompanion.classList.remove('is-listening');
             };
 
-            const startLiveAudioPipeline = async () => {
+            const startLiveAudioPipeline = async (sessionId) => {
                 if (aiLiveStream) return;
                 if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser does not provide microphone access.');
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (!AudioContext) throw new Error('This browser does not provide Web Audio.');
 
-                aiLiveStream = await navigator.mediaDevices.getUserMedia({
+                const stream = await navigator.mediaDevices.getUserMedia({
                     audio: {
                         echoCancellation: true,
                         noiseSuppression: true,
                         autoGainControl: true
                     }
                 });
+                if (sessionId !== aiLiveSessionId || aiLiveStream) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
+                aiLiveStream = stream;
                 aiMicStream = aiLiveStream;
                 aiAudioContext = ensureAiAudioContext();
                 await aiAudioContext.resume();
+                if (sessionId !== aiLiveSessionId) return;
 
                 const analyser = aiAudioContext.createAnalyser();
                 analyser.fftSize = 64;
@@ -4682,17 +4527,21 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             };
 
             const connectLiveSession = async (startMicrophone = true, greetingText = '') => {
+                const sessionId = aiLiveSessionId;
                 if (aiLiveSetupReady && aiLiveSocket?.readyState === WebSocket.OPEN) {
                     if (startMicrophone && !aiLiveStream) {
-                        await startLiveAudioPipeline();
+                        await startLiveAudioPipeline(sessionId);
+                        if (sessionId !== aiLiveSessionId) return;
                         setAiState('listening', 'LIVE // LISTENING');
                     }
                     return true;
                 }
                 if (aiLiveConnectPromise) {
                     await aiLiveConnectPromise;
+                    if (sessionId !== aiLiveSessionId) return;
                     if (startMicrophone && !aiLiveStream) {
-                        await startLiveAudioPipeline();
+                        await startLiveAudioPipeline(sessionId);
+                        if (sessionId !== aiLiveSessionId) return;
                         setAiState('listening', 'LIVE // LISTENING');
                     }
                     return true;
@@ -4705,6 +4554,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                         headers: { 'Content-Type': 'application/json' }
                     });
                     const tokenPayload = await tokenResponse.json().catch(() => ({}));
+                    if (sessionId !== aiLiveSessionId) return;
                     if (!tokenResponse.ok || !tokenPayload.token) {
                         throw new Error(tokenPayload.error || 'Unable to create a Gemini Live session.');
                     }
@@ -4764,9 +4614,11 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     });
 
                     await setupPromise;
+                    if (sessionId !== aiLiveSessionId) return;
                     aiLiveSetupReady = true;
                     if (startMicrophone) {
-                        await startLiveAudioPipeline();
+                        await startLiveAudioPipeline(sessionId);
+                        if (sessionId !== aiLiveSessionId) return;
                         setAiState('listening', 'LIVE // LISTENING');
                     } else {
                         ensureAiAudioContext();
@@ -4779,6 +4631,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     }
                     return true;
                 })().catch((error) => {
+                    if (sessionId !== aiLiveSessionId) return;
                     console.error('Gemini Live session failed:', error);
                     aiLiveSetupReady = false;
                     stopAiMeter();
@@ -4786,13 +4639,15 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     aiLiveSocket = null;
                     throw error;
                 }).finally(() => {
-                    aiLiveConnectPromise = null;
+                    if (sessionId === aiLiveSessionId) aiLiveConnectPromise = null;
                 });
 
                 return aiLiveConnectPromise;
             };
 
             const stopLiveSession = () => {
+                aiLiveSessionId += 1;
+                aiLiveConnectPromise = null;
                 aiLiveSetupReady = false;
                 aiLiveGreetingSent = false;
                 aiLiveInputMessage = null;
@@ -4815,6 +4670,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     aiSpeechActive = false;
                     stopLiveSession();
                     setAiState('idle', 'STANDBY // TAP ORB');
+                    aiOrbButton.focus({ preventScroll: true });
                 }
                 if (isOpen) {
                     aiKeepListening = true;
@@ -4835,30 +4691,6 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                         aiWelcomeStarted = false;
                         if (!aiCompanion.classList.contains('is-open')) setAiState('idle', 'STANDBY // TAP ORB');
                     });
-            };
-
-            const speakAiResponse = (text) => {
-                if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-                    aiSpeechActive = false;
-                    return;
-                }
-                window.speechSynthesis.cancel();
-                aiSpeechActive = true;
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = navigator.language || 'en-US';
-                utterance.rate = 1.02;
-                utterance.pitch = 1.06;
-                utterance.addEventListener('start', () => setAiState('speaking', 'SPEAKING // RESPONSE'));
-                utterance.addEventListener('end', () => {
-                    aiSpeechActive = false;
-                    if (aiCompanion.classList.contains('is-open')) setAiState('listening', 'LIVE // READY');
-                });
-                utterance.addEventListener('error', () => {
-                    aiSpeechActive = false;
-                    if (aiCompanion.classList.contains('is-open')) setAiState('listening', 'LIVE // READY');
-                });
-                setAiState('speaking', 'SPEAKING // RESPONSE');
-                window.speechSynthesis.speak(utterance);
             };
 
             const sendAiMessage = async (rawMessage) => {
@@ -4895,7 +4727,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     aiConversation.push({ role: 'model', text: answer });
                     loadingMessage.remove();
                     appendAiMessage('assistant', answer);
-                    speakAiResponse(answer);
+                    if (aiCompanion.classList.contains('is-open') && !aiLiveSetupReady) setAiState('idle', 'TEXT CHAT // READY');
                 } catch (error) {
                     console.error('AI companion request failed:', error);
                     aiConversation.pop();
@@ -4904,8 +4736,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                     setAiState('listening', 'LIVE // GATEWAY OFFLINE');
                 } finally {
                     aiSend.disabled = false;
-                    aiOrbButton.focus();
-                    if (!window.speechSynthesis?.speaking && aiCompanion.classList.contains('is-open')) setAiState('listening', 'LIVE // READY');
+
                 }
             };
 
@@ -5064,7 +4895,9 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             });
 
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+                if (event.key === 'Escape' && aiCompanion.classList.contains('is-open')) {
+                    setAiOpen(false);
+                } else if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
                     setMenu(false, true);
                 }
             });
@@ -5189,5 +5022,6 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             });
         })();
     </script>
+    <script type="module" src="assets/portfolio-robot.mjs"></script>
 </body>
 </html>
