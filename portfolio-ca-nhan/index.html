@@ -4459,6 +4459,11 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                 return aiAudioContext;
             };
 
+            const resumeAiAudio = async () => {
+                const context = ensureAiAudioContext();
+                if (context.state !== 'running') await context.resume();
+            };
+
             const playLiveAudio = (base64) => {
                 if (!base64) return;
                 let audioContext;
@@ -4735,6 +4740,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                                 console.warn('Gemini Live message could not be parsed:', error);
                                 return;
                             }
+                            if (aiLiveSocket !== socket) return;
                             handleLiveServerMessage(response);
                             if (response.setupComplete && !setupFinished) {
                                 setupFinished = true;
@@ -4813,6 +4819,7 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
                 if (isOpen) {
                     aiKeepListening = true;
                     setAiState('thinking', 'LIVE // CONNECTING');
+                    void resumeAiAudio().catch(() => {});
                     void connectLiveSession().catch(() => {
                         if (aiCompanion.classList.contains('is-open')) setAiState('listening', 'LIVE // UNAVAILABLE');
                     });
@@ -4919,7 +4926,10 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
 
                 aiMic.addEventListener('click', () => {
                     if (!aiCompanion.classList.contains('is-open')) setAiOpen(true);
-                    else void connectLiveSession().catch(() => setAiState('listening', 'LIVE // UNAVAILABLE'));
+                    else {
+                        void resumeAiAudio().catch(() => {});
+                        void connectLiveSession().catch(() => setAiState('listening', 'LIVE // UNAVAILABLE'));
+                    }
                 });
             }
 
@@ -4939,10 +4949,6 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             } else {
                 window.setTimeout(startAiLiveWelcome, 900);
             }
-
-            document.addEventListener('pointerdown', () => {
-                if (aiAudioContext?.state === 'suspended') void aiAudioContext.resume();
-            }, { once: true, passive: true });
 
             if (cursorGlow && cursorTrail && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
                 const trailContext = cursorTrail.getContext('2d');
