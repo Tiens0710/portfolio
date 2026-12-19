@@ -229,7 +229,6 @@
         }
 
         .mono,
-        .eyebrow,
         .section-kicker,
         .terminal,
         .stat-value,
@@ -529,6 +528,67 @@
             position: relative;
         }
 
+        .hero-banner {
+            position: relative;
+            isolation: isolate;
+            overflow: clip;
+        }
+
+        .hero-banner::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(5, 8, 15, 0.56), transparent 74%),
+                url("assets/portfolio-hero.webp") center 32% / cover no-repeat;
+            mask-image: linear-gradient(to bottom, #000 0%, #000 69%, transparent 100%);
+            pointer-events: none;
+            content: "";
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-banner::before {
+                transform-origin: 76% 40%;
+                animation: hero-banner-drift 18s ease-in-out infinite alternate;
+            }
+
+            .hero-banner::after {
+                position: absolute;
+                z-index: -1;
+                inset: 0 0 8% 44%;
+                background: linear-gradient(112deg, transparent 38%, rgba(47, 174, 255, 0.12) 47%, rgba(142, 228, 255, 0.34) 50%, transparent 59%);
+                mask-image: radial-gradient(ellipse at 62% 40%, #000 24%, transparent 74%);
+                pointer-events: none;
+                content: "";
+                animation: hero-banner-scan 10s ease-in-out infinite;
+            }
+        }
+
+        @keyframes hero-banner-drift {
+            from { transform: scale(1.015); }
+            to { transform: translate3d(-0.8%, 0.6%, 0) scale(1.075); }
+        }
+
+        @keyframes hero-banner-scan {
+            0% { transform: translateX(-20%); opacity: 0; }
+            14% { opacity: 0.9; }
+            32%, 100% { transform: translateX(25%); opacity: 0; }
+        }
+
+        @media (max-width: 760px) {
+            .hero-banner::before {
+                bottom: auto;
+                height: min(500px, 80%);
+                background: linear-gradient(90deg, rgba(5, 8, 15, 0.81), rgba(5, 8, 15, 0.24)),
+                    url("assets/portfolio-hero.webp") 73% top / cover no-repeat;
+                mask-image: linear-gradient(to bottom, #000, #000 43%, transparent 100%);
+            }
+
+            .hero-banner::after {
+                inset: 0 0 auto 48%;
+                height: min(330px, 50%);
+            }
+        }
+
         .hero {
             display: grid;
             min-height: min(760px, calc(100svh - var(--nav-height)));
@@ -543,7 +603,6 @@
             max-width: 700px;
         }
 
-        .eyebrow,
         .section-kicker {
             display: inline-flex;
             align-items: center;
@@ -556,24 +615,9 @@
             text-transform: uppercase;
         }
 
-        .eyebrow {
-            padding: 8px 11px;
-            border: 1px solid var(--line);
-            background: rgba(30, 143, 255, 0.05);
-            box-shadow: 0 0 20px rgba(30, 143, 255, 0.07);
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--blue);
-            box-shadow: 0 0 8px var(--blue), 0 0 18px var(--blue);
-        }
-
         .hero h1 {
             max-width: 780px;
-            margin: 24px 0 14px;
+            margin: 0 0 14px;
             color: var(--text);
             font-size: clamp(2.65rem, 5.1vw, 5rem);
             font-weight: 800;
@@ -666,21 +710,6 @@
         .button.secondary:hover {
             background: rgba(0, 229, 255, 0.08);
             box-shadow: var(--cyan-glow);
-        }
-
-        .hero-note {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 18px;
-            margin-top: 25px;
-            color: var(--muted);
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.72rem;
-        }
-
-        .hero-note strong {
-            color: var(--blue-soft);
-            font-weight: 500;
         }
 
         .hero-console {
@@ -1966,25 +1995,18 @@
                 padding-block: 60px 72px;
             }
 
-            .eyebrow,
             .section-kicker {
                 font-size: 0.62rem;
                 letter-spacing: 0.08em;
             }
 
             .hero h1 {
-                margin-top: 20px;
                 font-size: clamp(2.35rem, 13.2vw, 4.2rem);
             }
 
             .hero-actions,
             .hero-actions .button {
                 width: 100%;
-            }
-
-            .hero-note {
-                display: grid;
-                gap: 7px;
             }
 
             .terminal-body {
@@ -2353,7 +2375,7 @@
             max-width: 88%;
             padding: 10px 12px;
             border: 1px solid rgba(0, 229, 255, 0.18);
-            background: rgba(0, 229, 255, 0.045);
+            background: #06121e;
             color: var(--muted-bright);
             font-size: 0.78rem;
             line-height: 1.55;
@@ -2362,7 +2384,7 @@
         .ai-message.user {
             justify-self: end;
             border-color: rgba(30, 143, 255, 0.34);
-            background: rgba(30, 143, 255, 0.1);
+            background: #0a1e32;
             color: var(--blue-soft);
         }
 
@@ -3717,19 +3739,15 @@
     <button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
 
     <main id="main-content">
+        <div class="hero-banner">
         <section class="hero container" id="home" aria-labelledby="hero-title">
             <div class="hero-copy reveal is-visible">
-                <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> system online / open to opportunities</div>
-                <h1 id="hero-title">Hi, I'm<br><span>Nguyễn Nhật Tiến.</span></h1>
+                <h1 id="hero-title"><span>Nguyễn Nhật Tiến</span></h1>
                 <p class="hero-position">AI Engineer / Full-stack Developer</p>
-                <p class="hero-lede">Computer Science student focused on applied AI, Agentic RAG, text-to-3D, and full-stack systems. I am looking for an internship where I can help build useful products.</p>
+                <p class="hero-lede">Computer Science student building AI and full-stack projects, with a focus on Agentic RAG and text-to-3D. Open to internships.</p>
                 <div class="hero-actions">
-                    <a class="button" href="#projects"><i class="fa-solid fa-terminal" aria-hidden="true"></i> View projects</a>
-                    <a class="button secondary" href="#contact"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Get in touch</a>
-                </div>
-                <div class="hero-note">
-                    <span><strong>&gt;</strong> Open to internship</span>
-                    <span><strong>&gt;</strong> Can Tho, Vietnam</span>
+                    <a class="button" href="#projects">View projects</a>
+                    <a class="button secondary" href="#contact">Get in touch</a>
                 </div>
             </div>
 
@@ -3895,6 +3913,8 @@
                 </div>
             </div>
         </section>
+
+        </div>
 
         <section class="section container" id="about" aria-labelledby="about-title">
             <div class="section-header reveal">
@@ -4202,7 +4222,8 @@
             const aiEndpoint = window.PORTFOLIO_AI_ENDPOINT || '/api/chat';
             const aiLiveTokenEndpoint = window.PORTFOLIO_AI_LIVE_TOKEN_ENDPOINT || '/api/live-token';
             const aiLiveModel = 'gemini-3.1-flash-live-preview';
-            const aiLiveSystemInstruction = `You are Tien's voice-first portfolio companion. Answer naturally and concisely. You can speak English or Vietnamese depending on the visitor. You know Tien is Nguyen Nhat Tien, a Computer Science student and AI Engineer in Can Tho, Vietnam, focused on applied AI, LLMs, Agentic RAG, computer vision, text-to-3D, Odoo, and full-stack systems. Never invent private facts, credentials, contact details, or project results.`;
+            const aiLiveLanguage = 'vi-VN';
+            const aiLiveSystemInstruction = `Bạn là trợ lý portfolio của Nguyễn Nhật Tiến. Tiếng Việt là ngôn ngữ mặc định của cuộc trò chuyện, kể cả lời chào ngắn như "Chào". Hãy trả lời tự nhiên, ngắn gọn và dùng tiếng Việt có dấu. Bạn có thể trả lời bằng tiếng Anh khi khách hỏi bằng tiếng Anh. Tiến là sinh viên Khoa học máy tính và kỹ sư AI ở Cần Thơ, tập trung vào AI ứng dụng, LLM, Agentic RAG, thị giác máy tính, text-to-3D, Odoo và phát triển full-stack. Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói rõ.`;
             const aiConversation = [];
             let aiKeepListening = false;
             let aiSpeechActive = false;
@@ -4471,15 +4492,14 @@
             };
 
             const updateLiveTranscript = (role, text) => {
-                const cleanText = String(text || '').trim();
-                if (!cleanText) return;
+                if (!text) return;
                 const isUser = role === 'user';
                 if (isUser) {
-                    aiLiveInputTranscript += cleanText;
+                    aiLiveInputTranscript += text;
                     if (!aiLiveInputMessage) aiLiveInputMessage = appendAiMessage('user', '');
                     aiLiveInputMessage.querySelector('p').textContent = aiLiveInputTranscript;
                 } else {
-                    aiLiveOutputTranscript += cleanText;
+                    aiLiveOutputTranscript += text;
                     if (!aiLiveOutputMessage) aiLiveOutputMessage = appendAiMessage('assistant', '');
                     aiLiveOutputMessage.querySelector('p').textContent = aiLiveOutputTranscript;
                 }
@@ -4602,7 +4622,7 @@
                                 setup: {
                                     model: `models/${aiLiveModel}`,
                                     generationConfig: { responseModalities: ['AUDIO'] },
-                                    inputAudioTranscription: {},
+                                    inputAudioTranscription: { languageCodes: [aiLiveLanguage] },
                                     outputAudioTranscription: {},
                                     sessionResumption: {},
                                     systemInstruction: { parts: [{ text: aiLiveSystemInstruction }] }
@@ -4649,7 +4669,7 @@
                         ensureAiAudioContext();
                         setAiState('thinking', 'WELCOME // ONLINE');
                     }
-                    const welcomeMessage = greetingText || 'Greet the visitor with one short, warm spoken sentence. Mention that you are ready to answer questions about Tien and his portfolio.';
+                    const welcomeMessage = greetingText || 'Hãy chào khách bằng tiếng Việt và hỏi họ muốn biết gì về portfolio của Tiến.';
                     if (!aiLiveGreetingSent && (greetingText || startMicrophone)) {
                         sendLiveText(welcomeMessage);
                         aiLiveGreetingSent = true;
@@ -4705,7 +4725,7 @@
             const startAiLiveWelcome = () => {
                 if (aiWelcomeStarted || aiWelcomeSpoken) return;
                 aiWelcomeStarted = true;
-                void connectLiveSession(false, 'Say exactly one short sentence: "Hello, Tien. Welcome to my portfolio."')
+                void connectLiveSession(false, 'Nói một câu ngắn: "Chào bạn, mời bạn xem portfolio của Tiến."')
                     .catch((error) => {
                         console.error('Gemini Live welcome failed:', error);
                         aiWelcomeStarted = false;

@@ -1,5 +1,9 @@
 # Gemini AI Companion setup
 
+The portfolio lives in `portfolio-ca-nhan/` within the repository. Run local
+Cloudflare Pages commands from that folder. On Vercel, use the repository root
+so the root `vercel.json` and `api/` entries are included.
+
 The portfolio uses two Gemini paths:
 
 - `gemini-3.1-flash-live-preview` for the orb's real-time voice conversation.
@@ -7,7 +11,7 @@ The portfolio uses two Gemini paths:
 
 ## Vercel deployment
 
-1. Import this repository into Vercel.
+1. Import this repository into Vercel and leave **Root Directory** at the repository root.
 2. In **Project Settings → Environment Variables**, add:
 
    - `GEMINI_API_KEY`: your key from Google AI Studio.
@@ -15,7 +19,8 @@ The portfolio uses two Gemini paths:
 
 3. Redeploy the project.
 
-The frontend calls `/api/chat` automatically when it is served from the same Vercel project.
+The frontend calls `/api/chat` and `/api/live-token` on the same Vercel project.
+The build publishes only `index.html` and the portfolio's `assets/` directory.
 
 ## Cloudflare Pages deployment
 
@@ -39,15 +44,22 @@ Because the Live model and ephemeral tokens are currently Preview features, a mi
 GEMINI_API_KEY=your_key_here
 ```
 
-3. From the project folder, run:
+3. From `portfolio-ca-nhan` in PowerShell, create a static directory containing
+   only the public page, then run Cloudflare Pages from the project folder:
 
-```bash
-npx wrangler pages dev .
+```powershell
+$portfolioPublic = Join-Path ([IO.Path]::GetTempPath()) ('portfolio-public-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $portfolioPublic | Out-Null
+Copy-Item -LiteralPath .\index.html -Destination $portfolioPublic
+Copy-Item -LiteralPath .\assets -Destination $portfolioPublic -Recurse
+npx wrangler pages dev $portfolioPublic --ip 127.0.0.1 --port 8787
 ```
 
-4. Open the local HTTPS/localhost URL printed by Wrangler, then tap the orb and allow microphone access.
+4. Open `http://127.0.0.1:8787/`, then tap the orb. To preview changes to
+   `index.html` or `assets`, copy the updated files into the static directory again.
 
-`.dev.vars` is ignored by Git and must never be committed.
+Wrangler loads `.dev.vars` from the project folder. Keep that file outside the
+static directory and out of Git.
 
 ## GitHub Pages
 

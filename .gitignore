@@ -5,3 +5,6 @@
 .dev.vars.*
 !.dev.vars.example
 .wrangler/
+gemini-config.php
+/du-an-khac/
+/dist/
