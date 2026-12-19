@@ -1533,6 +1533,28 @@
             text-wrap: pretty;
         }
 
+        .additional-projects {
+            margin-top: 24px;
+        }
+
+        .additional-projects dl {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 20px 28px;
+            margin: 0;
+        }
+
+        .additional-projects dt {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .additional-projects dd {
+            margin: 5px 0 0;
+            color: var(--muted-bright);
+            font-size: 0.9rem;
+        }
+
         .tech-list {
             margin-top: auto;
             padding-top: 8px;
@@ -4088,7 +4110,34 @@
                 </article>
 
                 <article class="project-card reveal">
-                    <div class="project-visual"><span class="project-index">project_04</span><span class="project-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span></div>
+                    <div class="project-visual"><span class="project-index">project_04</span><span class="project-icon"><i class="fa-solid fa-language" aria-hidden="true"></i></span></div>
+                    <div class="project-body">
+                        <h3 class="project-title">Chạm Dịch — Android Screen Translator</h3>
+                        <p class="project-description">Customized an open-source Android app with a Vietnamese interface and a tap-to-translate overlay. It reads on-screen text on-device, translates it with Gemini, and can read the result aloud.</p>
+                        <ul class="tech-list"><li>Kotlin</li><li>Android</li><li>PaddleOCR</li><li>ML Kit</li><li>Gemini API</li><li>Android TTS</li></ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-visual"><span class="project-index">project_05</span><span class="project-icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></span></div>
+                    <div class="project-body">
+                        <h3 class="project-title">MTPC Agent — Voice Admissions Assistant</h3>
+                        <p class="project-description">Built a voice assistant that answers admissions questions using content from the MTPC website. Integrated Gemini Live, text-to-speech, Zalo Official Account messaging, and Moodle administration tools.</p>
+                        <ul class="tech-list"><li>JavaScript</li><li>PHP</li><li>Gemini Live</li><li>RAG</li><li>Zalo OA API</li><li>Moodle Web Services</li></ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-visual"><span class="project-index">project_06</span><span class="project-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span></div>
+                    <div class="project-body">
+                        <h3 class="project-title">Zalo AI Bot &amp; English Coach</h3>
+                        <p class="project-description">Built a Gemini assistant for direct and group chats on Zalo, with conversational English practice, translation, voice replies, image understanding, web research, and reminders.</p>
+                        <ul class="tech-list"><li>Node.js</li><li>JavaScript</li><li>zca-js</li><li>Gemini API</li></ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-visual"><span class="project-index">project_07</span><span class="project-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span></div>
                     <div class="project-body">
                         <h3 class="project-title">Student AI Assistant — Agentic RAG</h3>
                         <p class="project-description">A RAG pipeline for accurate student information retrieval and grounded responses using LangChain, Gemma LLM, Gemini API, and ChromaDB.</p>
@@ -4098,7 +4147,7 @@
                 </article>
 
                 <article class="project-card reveal">
-                    <div class="project-visual"><span class="project-index">project_05</span><span class="project-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span></div>
+                    <div class="project-visual"><span class="project-index">project_08</span><span class="project-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span></div>
                     <div class="project-body">
                         <h3 class="project-title">Pokemon Motion Controller — AI &amp; Unity</h3>
                         <p class="project-description">Connects Python computer vision with Unity to control characters through gestures using pose and hand recognition over UDP sockets.</p>
@@ -4108,7 +4157,7 @@
                 </article>
 
                 <article class="project-card reveal">
-                    <div class="project-visual"><span class="project-index">project_06</span><span class="project-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span></div>
+                    <div class="project-visual"><span class="project-index">project_09</span><span class="project-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span></div>
                     <div class="project-body">
                         <h3 class="project-title">Smart Farm Management System</h3>
                         <p class="project-description">An Odoo project at Anabas Joint Stock Company, integrating Google Maps to visualize farm boundaries and assets and improve operational monitoring.</p>
@@ -4116,6 +4165,28 @@
                         <div class="project-links"><a class="project-link" href="https://github.com/Tiens0710" target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub profile</a></div>
                     </div>
                 </article>
+            </div>
+
+            <div class="panel additional-projects reveal">
+                <h3 class="panel-title">Additional projects</h3>
+                <dl>
+                    <div>
+                        <dt>Sales Management Mobile App</dt>
+                        <dd>React Native point-of-sale and inventory app with Gemini classification, voice input, biometric sign-in, PDF invoices, and revenue reports.</dd>
+                    </div>
+                    <div>
+                        <dt>FoGether — Social Food Sharing</dt>
+                        <dd>Next.js and Supabase app with Google OAuth, photo uploads, Google Maps geolocation, and a real-time vertical feed.</dd>
+                    </div>
+                    <div>
+                        <dt>SEO &amp; GEO Optimization</dt>
+                        <dd>Implemented llms.txt, Schema.org, local SEO, and AI-assisted content workflows for four regional brands.</dd>
+                    </div>
+                    <div>
+                        <dt>Agent SEO &amp; Google Flow Automation Engine</dt>
+                        <dd>Built a WordPress agent plugin and a Playwright server for SEO writing, image generation, and internal linking.</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
@@ -4223,7 +4294,9 @@
             const aiLiveTokenEndpoint = window.PORTFOLIO_AI_LIVE_TOKEN_ENDPOINT || '/api/live-token';
             const aiLiveModel = 'gemini-3.1-flash-live-preview';
             const aiLiveLanguage = 'vi-VN';
-            const aiLiveSystemInstruction = `Bạn là trợ lý portfolio của Nguyễn Nhật Tiến. Tiếng Việt là ngôn ngữ mặc định của cuộc trò chuyện, kể cả lời chào ngắn như "Chào". Hãy trả lời tự nhiên, ngắn gọn và dùng tiếng Việt có dấu. Bạn có thể trả lời bằng tiếng Anh khi khách hỏi bằng tiếng Anh. Tiến là sinh viên Khoa học máy tính và kỹ sư AI ở Cần Thơ, tập trung vào AI ứng dụng, LLM, Agentic RAG, thị giác máy tính, text-to-3D, Odoo và phát triển full-stack. Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói rõ.`;
+            const aiLiveSystemInstruction = `Bạn là trợ lý portfolio của Nguyễn Nhật Tiến. Tiếng Việt là ngôn ngữ mặc định của cuộc trò chuyện, kể cả lời chào ngắn như "Chào". Hãy trả lời tự nhiên, ngắn gọn và dùng tiếng Việt có dấu. Bạn có thể trả lời bằng tiếng Anh khi khách hỏi bằng tiếng Anh. Tiến là sinh viên Khoa học máy tính và kỹ sư AI ở Cần Thơ, tập trung vào AI ứng dụng, LLM, Agentic RAG, thị giác máy tính, text-to-3D, Odoo và phát triển full-stack.
+Các dự án mới gồm Chạm Dịch (tùy biến ứng dụng Android mã nguồn mở, OCR trên thiết bị và dịch bằng Gemini), MTPC Agent (trợ lý tuyển sinh bằng giọng nói, dùng RAG, Zalo OA và Moodle) và Zalo AI Bot & English Coach (trợ lý trò chuyện và luyện tiếng Anh). Các dự án bổ sung gồm Sales Management Mobile App, FoGether, SEO & GEO Optimization và Agent SEO & Google Flow Automation Engine.
+Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói rõ.`;
             const aiConversation = [];
             let aiKeepListening = false;
             let aiSpeechActive = false;
