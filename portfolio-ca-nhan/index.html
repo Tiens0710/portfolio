@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#06070d">
-    <meta name="description" content="Nguyễn Nhật Tiến — AI Engineer and Full-stack Developer. Portfolio focused on applied AI, Agentic RAG, computer vision, and full-stack products.">
-    <title>Nguyễn Nhật Tiến — AI Engineer / Full-stack Developer</title>
+    <meta name="description" content="Nguyễn Nhật Tiến — AI Engineer and Software Engineer. Computer Science student with 2+ years of Odoo development, focused on applied AI, Agentic RAG, computer vision, and full-stack systems.">
+    <title>Nguyễn Nhật Tiến — AI Engineer / Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -232,7 +232,6 @@
         .section-kicker,
         .terminal,
         .stat-value,
-        .skill-percent,
         .project-index,
         .footer-copy {
             font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
@@ -1090,16 +1089,6 @@
             min-width: 0;
         }
 
-        .profile-kicker {
-            display: block;
-            margin-bottom: 6px;
-            color: var(--cyan);
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.62rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
         .identity-panel .profile-name {
             white-space: nowrap;
         }
@@ -1373,62 +1362,23 @@
             overflow-wrap: anywhere;
         }
 
-        .skills-grid {
+        .skills-grid,
+        .experience-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-        .skill-card {
+        .skill-card,
+        .experience-card {
             min-width: 0;
             padding: clamp(20px, 3vw, 29px);
         }
 
-        .skill-list {
-            display: grid;
-            gap: 17px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .skill-row {
-            min-width: 0;
-        }
-
-        .skill-meta {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 7px;
-            color: var(--muted-bright);
-            font-size: 0.83rem;
-        }
-
-        .skill-name {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .skill-percent {
-            flex: 0 0 auto;
-            color: var(--blue);
-            font-size: 0.68rem;
-        }
-
-        .skill-track {
-            height: 5px;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .skill-fill {
-            width: 0;
-            height: 100%;
-            background: linear-gradient(90deg, var(--blue), var(--cyan));
-            box-shadow: 0 0 12px rgba(30, 143, 255, 0.68);
-            transition: width 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        .experience-company {
+            margin: -6px 0 12px;
+            color: var(--blue-soft);
+            font-size: 0.9rem;
         }
 
         .reveal {
@@ -1852,6 +1802,12 @@
             display: none;
         }
 
+        @media (max-width: 900px) {
+            .nav-status {
+                display: none;
+            }
+        }
+
         @media (max-width: 760px) {
             :root {
                 --nav-height: 68px;
@@ -1872,10 +1828,6 @@
                 margin-top: 0;
                 padding-inline: 10px;
                 clip-path: none;
-            }
-
-            .nav-status {
-                display: none;
             }
 
             .menu-toggle {
@@ -1951,7 +1903,8 @@
                 margin-top: 16px;
             }
 
-            .skills-grid {
+            .skills-grid,
+            .experience-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -3747,6 +3700,7 @@
                 <li><a href="#home" class="active">home</a></li>
                 <li><a href="#about">about</a></li>
                 <li><a href="#skills">skills</a></li>
+                <li><a href="#experience">experience</a></li>
                 <li><a href="#projects">projects</a></li>
                 <li><a href="#contact">contact</a></li>
             </ul>
@@ -3765,8 +3719,8 @@
         <section class="hero container" id="home" aria-labelledby="hero-title">
             <div class="hero-copy reveal is-visible">
                 <h1 id="hero-title"><span>Nguyễn Nhật Tiến</span></h1>
-                <p class="hero-position">AI Engineer / Full-stack Developer</p>
-                <p class="hero-lede">Computer Science student building AI and full-stack projects, with a focus on Agentic RAG and text-to-3D. Open to internships.</p>
+                <p class="hero-position">AI Engineer / Software Engineer</p>
+                <p class="hero-lede">Computer Science student with 2+ years of Odoo development, building applied AI and full-stack systems with a focus on Agentic RAG and text-to-3D.</p>
                 <div class="hero-actions">
                     <a class="button" href="#projects">View projects</a>
                     <a class="button secondary" href="#contact">Get in touch</a>
@@ -3918,14 +3872,14 @@
                         <text x="18" y="92" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip1)">Nguyen Nhat Tien - Computer Science Student</text>
                         <text x="18" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.245;0.25;1" values="0;0;1;1" /></text>
                         <text x="184" y="120" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip2)">cat role.txt</text>
-                        <text x="18" y="148" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip3)">Intern | Odoo Developer | AI/ML Enthusiast</text>
+                        <text x="18" y="148" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip3)">AI Engineer / Software Engineer</text>
                         <text x="18" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.455;0.46;1" values="0;0;1;1" /></text>
                         <text x="184" y="176" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip4)">cat education.txt</text>
                         <text x="18" y="204" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip5)">Can Tho University of Technology (2022-2027)</text>
-                        <text x="18" y="232" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip6)">GPA: 3.53/4.0 - Open to internship</text>
+                        <text x="18" y="232" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip6)">GPA: 3.55/4.0 | TOEIC: 735</text>
                         <text x="18" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#1e8fff" opacity="0">tien@portfolio:~$<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.705;0.71;1" values="0;0;1;1" /></text>
                         <text x="184" y="260" font-family="'Fira Code', 'Courier New', monospace" font-size="15" font-weight="700" fill="#e7f3ff" filter="url(#terminalCommandGlow)" clip-path="url(#terminalClip7)">cat status.txt</text>
-                        <text x="18" y="288" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip8)">[ONLINE] Open to internship opportunities</text>
+                        <text x="18" y="288" font-family="'Fira Code', 'Courier New', monospace" font-size="15" fill="#9aafc2" clip-path="url(#terminalClip8)">[OPEN] AI / Software Engineer roles</text>
                         <rect width="8" height="18" fill="#1e8fff">
                             <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="184;242;184;296;184;343;184;315;315" />
                             <animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.25;0.39;0.46;0.62;0.71;0.87;1" values="48;48;104;104;160;160;244;244;244" />
@@ -3944,7 +3898,6 @@
                     <div class="section-kicker">NODE_01 // IDENTITY</div>
                     <h2 class="section-title" id="about-title">Meet the <span>builder.</span></h2>
                 </div>
-                <p class="section-description">Profile data, operating focus, and the systems I am currently building.</p>
             </div>
 
             <div class="about-grid">
@@ -3956,21 +3909,20 @@
                     <div class="profile-top">
                         <div class="avatar" aria-hidden="true">NT</div>
                         <div class="profile-meta">
-                            <span class="profile-kicker">Identity verified</span>
                             <h3 class="profile-name">Nguyễn Nhật Tiến</h3>
-                            <p class="profile-role">AI ENGINEER / FULL-STACK DEVELOPER</p>
+                            <p class="profile-role">AI ENGINEER / SOFTWARE ENGINEER</p>
                         </div>
                     </div>
                     <div class="profile-data" aria-label="Profile metadata">
-                        <div class="profile-data-item"><span class="profile-data-label">ROLE</span><strong>AI ENGINEER</strong></div>
+                        <div class="profile-data-item"><span class="profile-data-label">DEGREE</span><strong>COMPUTER SCIENCE</strong></div>
                         <div class="profile-data-item"><span class="profile-data-label">BASE</span><strong>CAN THO, VN</strong></div>
-                        <div class="profile-data-item"><span class="profile-data-label">MODE</span><strong>BUILD / LEARN</strong></div>
+                        <div class="profile-data-item"><span class="profile-data-label">STUDY PERIOD</span><strong>2022–2027</strong></div>
                     </div>
-                    <p class="profile-copy">Computer Science student at Can Tho University of Technology, focused on applied AI, LLMs, Agentic RAG, computer vision, text-to-3D, and user-facing software systems.</p>
+                    <p class="profile-copy">I study Computer Science at Can Tho University of Technology and have received a scholarship every semester. My work focuses on applied AI, agentic RAG, text-to-3D reconstruction, computer vision, and full-stack systems.</p>
                     <div class="stats" aria-label="Quick facts">
-                        <div class="stat"><span class="stat-value">2022—2027</span><span class="stat-label">Academic window</span></div>
-                        <div class="stat"><span class="stat-value">2+ years</span><span class="stat-label">Odoo operations</span></div>
-                        <div class="stat"><span class="stat-value">6 certs</span><span class="stat-label">Certifications</span></div>
+                        <div class="stat"><span class="stat-value">3.55/4.0</span><span class="stat-label">GPA</span></div>
+                        <div class="stat"><span class="stat-value">2+ years</span><span class="stat-label">Odoo development</span></div>
+                        <div class="stat"><span class="stat-value">735</span><span class="stat-label">TOEIC</span></div>
                     </div>
                     <div class="identity-footer">
                         <span class="identity-command"><span class="terminal-prompt">$</span> initialize_profile()</span>
@@ -3990,11 +3942,11 @@
                         <dl class="fact-list">
                             <div class="fact">
                                 <dt>Objective</dt>
-                                <dd>Seeking an AI Engineer or Software Engineer internship to build reliable AI products.</dd>
+                                <dd>Seeking an AI Engineer or Software Engineer role where I can build reliable products that people use.</dd>
                             </div>
                             <div class="fact">
-                                <dt>Experience</dt>
-                                <dd>Developed Odoo and smart farm management systems, integrating Google Maps for operational monitoring.</dd>
+                                <dt>Languages</dt>
+                                <dd>Native Vietnamese. English for technical reading and documentation.</dd>
                             </div>
                             <div class="fact">
                                 <dt>Specialties</dt>
@@ -4021,50 +3973,121 @@
             <div class="section-header reveal">
                 <div class="section-heading">
                     <div class="section-kicker">02 / tech_stack --list</div>
-                    <h2 class="section-title" id="skills-title">Tools for <span>impact.</span></h2>
+                    <h2 class="section-title" id="skills-title">Technical <span>skills.</span></h2>
                 </div>
-                <p class="section-description">From models and data pipelines to interfaces, I enjoy understanding the full end-to-end system.</p>
             </div>
 
             <div class="skills-grid">
                 <article class="panel skill-card reveal">
                     <h3 class="panel-title"><i class="fa-solid fa-brain" aria-hidden="true"></i> AI Systems</h3>
-                    <ul class="skill-list">
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">LLM &amp; Gemini API</span><span class="skill-percent">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Agentic RAG &amp; LangChain</span><span class="skill-percent">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Computer Vision</span><span class="skill-percent">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Text-to-3D &amp; Diffusers</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
+                    <ul class="tech-list">
+                        <li>Gemini API</li>
+                        <li>LangChain</li>
+                        <li>LLMs</li>
+                        <li>Agentic RAG</li>
+                        <li>AI agents</li>
+                        <li>ReAct workflows</li>
+                        <li>Prompt optimization</li>
+                        <li>Multi-agent automation</li>
                     </ul>
                 </article>
 
                 <article class="panel skill-card reveal">
-                    <h3 class="panel-title"><i class="fa-solid fa-code" aria-hidden="true"></i> Full-stack Development</h3>
-                    <ul class="skill-list">
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Python / FastAPI / Flask</span><span class="skill-percent">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Next.js / React</span><span class="skill-percent">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">NestJS / TypeScript</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">React Native</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
+                    <h3 class="panel-title"><i class="fa-solid fa-cubes" aria-hidden="true"></i> 3D &amp; Computer Vision</h3>
+                    <ul class="tech-list">
+                        <li>Text-to-3D</li>
+                        <li>PyTorch</li>
+                        <li>Diffusers</li>
+                        <li>GroundingDINO</li>
+                        <li>SAM2</li>
+                        <li>TRELLIS</li>
+                        <li>OpenCV</li>
+                        <li>MediaPipe</li>
+                        <li>Three.js</li>
+                        <li>Unity</li>
                     </ul>
                 </article>
 
                 <article class="panel skill-card reveal">
-                    <h3 class="panel-title"><i class="fa-solid fa-cubes" aria-hidden="true"></i> 3D, Vision &amp; Tools</h3>
-                    <ul class="skill-list">
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Three.js / Unity</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">OpenCV / MediaPipe</span><span class="skill-percent">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">GroundingDINO / SAM2 / TRELLIS</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Odoo</span><span class="skill-percent">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88%"></div></div></li>
+                    <h3 class="panel-title"><i class="fa-solid fa-code" aria-hidden="true"></i> Web &amp; Application Development</h3>
+                    <ul class="tech-list">
+                        <li>FastAPI</li>
+                        <li>Flask</li>
+                        <li>Next.js</li>
+                        <li>React</li>
+                        <li>React Native</li>
+                        <li>NestJS</li>
+                        <li>Odoo</li>
+                        <li>Tailwind CSS</li>
+                        <li>REST APIs</li>
+                        <li>WebSockets</li>
                     </ul>
                 </article>
 
                 <article class="panel skill-card reveal">
                     <h3 class="panel-title"><i class="fa-solid fa-server" aria-hidden="true"></i> Data &amp; Infrastructure</h3>
-                    <ul class="skill-list">
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">PostgreSQL / Prisma</span><span class="skill-percent">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Redis / BullMQ</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Docker / AWS S3</span><span class="skill-percent">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></li>
-                        <li class="skill-row"><div class="skill-meta"><span class="skill-name">Git / GitHub</span><span class="skill-percent">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85%"></div></div></li>
+                    <ul class="tech-list">
+                        <li>PostgreSQL</li>
+                        <li>SQLite</li>
+                        <li>Prisma</li>
+                        <li>Redis</li>
+                        <li>BullMQ</li>
+                        <li>Supabase</li>
+                        <li>AWS S3</li>
+                        <li>Docker</li>
+                        <li>Vercel</li>
                     </ul>
+                </article>
+
+                <article class="panel skill-card reveal">
+                    <h3 class="panel-title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Programming Languages</h3>
+                    <ul class="tech-list">
+                        <li>Python</li>
+                        <li>TypeScript</li>
+                        <li>JavaScript</li>
+                        <li>PHP</li>
+                        <li>C/C++</li>
+                        <li>XML</li>
+                        <li>HTML/CSS</li>
+                        <li>SQL</li>
+                    </ul>
+                </article>
+
+                <article class="panel skill-card reveal">
+                    <h3 class="panel-title"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools &amp; Platforms</h3>
+                    <ul class="tech-list">
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>Postman</li>
+                        <li>VS Code</li>
+                        <li>Starknet</li>
+                        <li>Web3</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section container" id="experience" aria-labelledby="experience-title">
+            <div class="section-header reveal">
+                <div class="section-heading">
+                    <div class="section-kicker">03 / experience</div>
+                    <h2 class="section-title" id="experience-title">Professional <span>experience.</span></h2>
+                </div>
+            </div>
+
+            <div class="experience-grid">
+                <article class="panel experience-card reveal">
+                    <h3 class="panel-title">AI Developer</h3>
+                    <p class="experience-company">MTPC</p>
+                    <p class="project-description">Built MTPC Agent, a voice assistant that answers admissions questions using content from the school’s website. Integrated Gemini Live and text-to-speech with Zalo Official Account messaging and Moodle administration tools.</p>
+                    <ul class="tech-list"><li>JavaScript</li><li>PHP</li><li>Gemini Live</li><li>RAG</li><li>Zalo OA API</li><li>Moodle Web Services</li></ul>
+                </article>
+
+                <article class="panel experience-card reveal">
+                    <h3 class="panel-title">Odoo Developer</h3>
+                    <p class="experience-company">Anabas Joint Stock Company</p>
+                    <p class="project-description">Integrated Google Maps into an Odoo farm management system to show farm boundaries and assets in one place and support real-time operational monitoring.</p>
+                    <ul class="tech-list"><li>Odoo</li><li>Python</li><li>XML</li><li>PostgreSQL</li><li>Google Maps</li></ul>
                 </article>
             </div>
         </section>
@@ -4072,7 +4095,7 @@
         <section class="section container" id="projects" aria-labelledby="projects-title">
             <div class="section-header reveal">
                 <div class="section-heading">
-                    <div class="section-kicker">03 / ls -la projects/</div>
+                    <div class="section-kicker">04 / ls -la projects/</div>
                     <h2 class="section-title" id="projects-title">Selected <span>projects.</span></h2>
                 </div>
                 <p class="section-description">A selection of products combining AI, backend engineering, 3D, and interactive experiences.</p>
@@ -4193,16 +4216,16 @@
         <section class="section container" id="contact" aria-labelledby="contact-title">
             <div class="section-header reveal">
                 <div class="section-heading">
-                    <div class="section-kicker">04 / open_channel</div>
+                    <div class="section-kicker">05 / open_channel</div>
                     <h2 class="section-title" id="contact-title">Let's build <span>together.</span></h2>
                 </div>
-                <p class="section-description">Have an idea, an internship opportunity, or an interesting technical challenge? Send a signal.</p>
+                <p class="section-description">Get in touch about AI or software engineering roles and projects.</p>
             </div>
 
             <div class="contact-grid">
                 <article class="panel reveal">
                     <h3 class="panel-title"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> contact_channels</h3>
-                    <p class="contact-copy">I am looking for an AI Engineer or Software Engineer internship and am always open to conversations about AI systems, RAG, computer vision, and full-stack product development.</p>
+                    <p class="contact-copy">I’m interested in projects involving applied AI, RAG, computer vision, and full-stack development.</p>
                     <div class="contact-methods">
                         <a class="contact-method" href="mailto:tengiadd7@gmail.com">
                             <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
@@ -4295,6 +4318,7 @@
             const aiLiveModel = 'gemini-3.1-flash-live-preview';
             const aiLiveLanguage = 'vi-VN';
             const aiLiveSystemInstruction = `Bạn là trợ lý portfolio của Nguyễn Nhật Tiến. Tiếng Việt là ngôn ngữ mặc định của cuộc trò chuyện, kể cả lời chào ngắn như "Chào". Hãy trả lời tự nhiên, ngắn gọn và dùng tiếng Việt có dấu. Bạn có thể trả lời bằng tiếng Anh khi khách hỏi bằng tiếng Anh. Tiến là sinh viên Khoa học máy tính và kỹ sư AI ở Cần Thơ, tập trung vào AI ứng dụng, LLM, Agentic RAG, thị giác máy tính, text-to-3D, Odoo và phát triển full-stack.
+Tiến học tại Đại học Kỹ thuật - Công nghệ Cần Thơ giai đoạn 2022–2027, GPA 3,55/4,0, nhận học bổng mỗi học kỳ và có TOEIC 735. Tiến có hơn hai năm phát triển Odoo và đang tìm vị trí AI Engineer hoặc Software Engineer. Kinh nghiệm gồm vai trò AI Developer tại MTPC với trợ lý tuyển sinh giọng nói, Zalo OA và Moodle, cùng vai trò Odoo Developer tại Anabas Joint Stock Company với hệ thống quản lý nông trại tích hợp Google Maps.
 Các dự án mới gồm Chạm Dịch (tùy biến ứng dụng Android mã nguồn mở, OCR trên thiết bị và dịch bằng Gemini), MTPC Agent (trợ lý tuyển sinh bằng giọng nói, dùng RAG, Zalo OA và Moodle) và Zalo AI Bot & English Coach (trợ lý trò chuyện và luyện tiếng Anh). Các dự án bổ sung gồm Sales Management Mobile App, FoGether, SEO & GEO Optimization và Agent SEO & Google Flow Automation Engine.
 Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói rõ.`;
             const aiConversation = [];
@@ -5067,9 +5091,6 @@ Chỉ dùng thông tin có sẵn về Tiến. Khi thiếu thông tin, hãy nói 
             const revealElements = document.querySelectorAll('.reveal');
             const reveal = (element) => {
                 element.classList.add('is-visible');
-                element.querySelectorAll('.skill-fill').forEach((bar) => {
-                    bar.style.width = bar.dataset.width || '0%';
-                });
             };
 
             if (reduceMotion || !('IntersectionObserver' in window)) {
