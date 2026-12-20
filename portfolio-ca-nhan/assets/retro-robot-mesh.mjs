@@ -5,8 +5,8 @@ export function buildRetroRobot() {
     const robot = new THREE.Group();
     robot.name = 'Cyberpunk CRT robot';
 
-    const navy = metal(0x192b47, 0.41, 0.44);
-    const trim = metal(0x63717f, 0.36, 0.56);
+    const navy = metal(0x23344a, 0.52, 0.48);
+    const trim = metal(0x6a747a, 0.46, 0.62);
     const joint = metal(0x29333e, 0.32, 0.56);
     const rubber = metal(0x131924, 0.84, 0.07);
     const slot = metal(0x080e17, 0.58, 0.1);
@@ -26,6 +26,14 @@ export function buildRetroRobot() {
     for (const x of [0.12, 0.235]) box(robot, [0.071, 0.045, 0.035], 0.012, trim, [x, 0.635, 0.484]);
     box(robot, [0.72, 0.022, 0.024], 0.009, magenta, [0, 0.51, 0.402]);
     for (const x of [-0.43, 0.43]) fastener(robot, [x, 0.55, 0.417], 0.029);
+
+    for (const side of [-1, 1]) {
+        box(robot, [0.055, 0.26, 0.39], 0.024, trim, [side * 0.521, 0.684, -0.056]);
+        for (let i = 0; i < 4; i += 1) {
+            box(robot, [0.019, 0.025, 0.20], 0.007, slot, [side * 0.55, 0.608 + i * 0.047, -0.055]);
+        }
+    }
+    box(robot, [0.05, 0.022, 0.029], 0.006, amber, [-0.26, 0.634, 0.482]);
 
     const neck = new THREE.Group();
     neck.name = 'Neck yaw';
@@ -100,6 +108,10 @@ export function buildRetroRobot() {
         box(shoulder, [0.166, 0.278, 0.156], 0.052, navy, [0, -0.158, 0]);
         box(shoulder, [0.022, 0.138, 0.018], 0.006, side === 1 ? magenta : cyan, [side * 0.055, -0.161, 0.081]);
 
+        const cap = cylinder(shoulder, [side * 0.067, 0, 0], 0.083, 0.051, joint);
+        cap.rotation.z = Math.PI / 2;
+        cylinder(shoulder, [side * 0.096, 0, 0], 0.051, 0.017, trim).rotation.z = Math.PI / 2;
+
         const elbow = pivot(shoulder, [0, -0.3, 0], 'elbow');
         frontDisc(elbow, [0, 0, 0], 0.077, 0.164, joint);
         frontDisc(elbow, [0, 0, 0.091], 0.051, 0.025, trim);
@@ -109,14 +121,16 @@ export function buildRetroRobot() {
         const wrist = pivot(elbow, [0, -0.292, 0], 'wrist');
         frontDisc(wrist, [0, 0, 0], 0.054, 0.11, joint);
         box(wrist, [0.174, 0.135, 0.089], 0.024, trim, [0, -0.079, 0.022]);
+        const fingers = [];
         for (const x of [-0.061, -0.02, 0.021, 0.062]) {
             const finger = pivot(wrist, [x, -0.142, 0.025], 'finger');
+            fingers.push(finger);
             box(finger, [0.031, 0.083, 0.036], 0.008, trim, [0, -0.041, 0]);
         }
         const thumb = pivot(wrist, [side * 0.083, -0.069, 0.027], 'thumb');
         thumb.rotation.z = side * 0.63;
         box(thumb, [0.034, 0.078, 0.038], 0.008, trim, [0, -0.038, 0]);
-        return { shoulder, elbow, wrist };
+        return { shoulder, elbow, wrist, fingers };
     }
 }
 
